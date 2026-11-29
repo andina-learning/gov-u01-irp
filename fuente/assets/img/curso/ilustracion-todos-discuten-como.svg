@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"
+     aria-label="Cuatro personas de pie tras una mesa larga discuten frente a un tablero con un diagrama de cajas y flechas: dos lo señalan y las otras dos proponen en sus globos otro orden de las cajas, y en el tablero hay una flecha tachada y otra redibujada. En el extremo derecho de la mesa, lejos de todas y sin que nadie la mire, queda una hoja amarilla con tres renglones.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · gov-u01-irp · tema 1 (apertura, después de P51)
+       Concepto (DI, P51): «nadie discute lo que el sistema debe hacer, todos discuten cómo hacerlo. Esa inversión
+       del orden es la causa raíz de la mayoría de arquitecturas que envejecen mal».
+       La hoja de tres renglones: «entender qué debe hacer el sistema, para quién y bajo qué condiciones» (P51).
+       No dibuja el «reto de apertura» (ERROR DE ORIGEN F1). Guion en insumos/ILUSTRACIONES.md.
+       Único amarillo: la hoja de lo que el sistema debe hacer. Sin texto. Sin estrella: la foto 02_img trae el sol. -->
+  <defs>
+    <linearGradient id="ilu-todos-discuten-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-todos-discuten-corte"><rect width="1200" height="400" rx="18"/></clipPath>
+    <filter id="ilu-todos-discuten-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-todos-discuten-corte)">
+    <rect width="1200" height="400" fill="url(#ilu-todos-discuten-fondo)"/>
+    <circle cx="600" cy="120" r="210" fill="#FFFFFF" opacity=".5"/>
+
+    <!-- ══ El tablero: la estructura, el «cómo» ══ -->
+    <rect x="420" y="34" width="360" height="196" rx="12" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-todos-discuten-sombra)"/>
+    <g fill="#E8EDF5" stroke="#00417B" stroke-width="3">
+      <rect x="448" y="58" width="86" height="44" rx="8"/>
+      <rect x="666" y="58" width="86" height="44" rx="8"/>
+      <rect x="448" y="162" width="86" height="44" rx="8"/>
+      <rect x="666" y="162" width="86" height="44" rx="8"/>
+    </g>
+    <rect x="557" y="110" width="86" height="44" rx="8" fill="#3A93D0"/>
+    <g fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M534 92L557 118"/><path d="M549 108L557 118L545 117"/>
+      <path d="M643 146L666 172"/><path d="M658 162L666 172L654 171"/>
+      <path d="M534 176L557 150"/><path d="M545 151L557 150L553 162"/>
+    </g>
+    <!-- la flecha tachada y la redibujada: la discusión sobre el cómo -->
+    <line x1="540" y1="72" x2="660" y2="72" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" opacity=".45"/>
+    <g stroke="#132B41" stroke-width="3.5" stroke-linecap="round">
+      <line x1="590" y1="62" x2="610" y2="82"/><line x1="610" y1="62" x2="590" y2="82"/>
+    </g>
+    <path d="M709 102C709 126 709 140 709 156" fill="none" stroke="#3A93D0" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 9"/>
+
+    <!-- ══ Los globos: cada quien con su propio orden de las cajas ══ -->
+    <g filter="url(#ilu-todos-discuten-sombra)" fill="#FFFFFF">
+      <rect x="92" y="40" width="160" height="86" rx="16"/>
+      <path d="M168 124L180 150L192 124Z"/>
+      <rect x="890" y="40" width="160" height="86" rx="16"/>
+      <path d="M944 124L948 150L966 124Z"/>
+    </g>
+    <g fill="#E8EDF5" stroke="#00417B" stroke-width="2.5">
+      <rect x="112" y="58" width="44" height="26" rx="5"/>
+      <rect x="188" y="58" width="44" height="26" rx="5"/>
+      <rect x="150" y="94" width="44" height="22" rx="5"/>
+      <rect x="910" y="52" width="44" height="26" rx="5"/>
+      <rect x="986" y="52" width="44" height="26" rx="5"/>
+      <rect x="948" y="92" width="44" height="22" rx="5"/>
+    </g>
+    <g fill="none" stroke="#00417B" stroke-width="2.5" stroke-linecap="round">
+      <line x1="156" y1="71" x2="188" y2="71"/>
+      <line x1="172" y1="71" x2="172" y2="94"/>
+      <line x1="932" y1="78" x2="958" y2="92"/>
+      <line x1="1008" y1="78" x2="982" y2="92"/>
+    </g>
+
+    <!-- ══ Las cuatro personas, todas vueltas hacia el tablero ══ -->
+    <!-- izquierda, la del globo -->
+    <circle cx="180" cy="176" r="22" fill="#FFFFFF" stroke="#3A93D0" stroke-width="6"/>
+    <path d="M158 174A22 22 0 0 1 200 162Q186 170 158 174Z" fill="#3A93D0" transform="scale(-1 1) translate(-360 0)"/>
+    <path d="M148 300V232Q148 204 180 204Q212 204 212 232V300Z" fill="#3A93D0"/>
+    <!-- izquierda, la que señala -->
+    <circle cx="320" cy="168" r="22" fill="#FFFFFF" stroke="#00417B" stroke-width="6"/>
+    <path d="M298 166A22 22 0 0 1 340 154Q326 162 298 166Z" fill="#00417B" transform="scale(-1 1) translate(-640 0)"/>
+    <path d="M288 300V226Q288 196 320 196Q352 196 352 226V300Z" fill="#00417B"/>
+    <path d="M344 218L410 162" stroke="#00417B" stroke-width="13" stroke-linecap="round"/>
+    <!-- derecha, la que señala -->
+    <circle cx="852" cy="168" r="22" fill="#FFFFFF" stroke="#1C4578" stroke-width="6"/>
+    <path d="M830 166A22 22 0 0 1 872 154Q858 162 830 166Z" fill="#1C4578"/>
+    <path d="M820 300V226Q820 196 852 196Q884 196 884 226V300Z" fill="#1C4578"/>
+    <path d="M828 218L790 170" stroke="#1C4578" stroke-width="13" stroke-linecap="round"/>
+    <!-- derecha, la del globo -->
+    <circle cx="950" cy="176" r="22" fill="#FFFFFF" stroke="#3A93D0" stroke-width="6"/>
+    <path d="M928 174A22 22 0 0 1 970 162Q956 170 928 174Z" fill="#3A93D0"/>
+    <path d="M918 300V232Q918 204 950 204Q982 204 982 232V300Z" fill="#3A93D0"/>
+
+    <!-- ══ La mesa larga ══ -->
+    <rect x="70" y="290" width="1100" height="16" rx="8" fill="#1C4578"/>
+    <g fill="#1C4578">
+      <rect x="120" y="304" width="14" height="96"/>
+      <rect x="1106" y="304" width="14" height="96"/>
+    </g>
+    <rect x="70" y="306" width="1100" height="34" fill="#B5E3EF" opacity=".45"/>
+
+    <!-- ══ Lo que el sistema debe hacer, para quién y bajo qué condiciones: ÚNICO AMARILLO, solo en el extremo ══ -->
+    <g transform="rotate(-7 1110 290)">
+      <rect x="1068" y="214" width="76" height="76" rx="6" fill="#F0B443"/>
+      <g fill="#132B41" opacity=".5">
+        <circle cx="1084" cy="236" r="4"/><rect x="1094" y="232" width="38" height="7" rx="3.5"/>
+        <circle cx="1084" cy="254" r="4"/><rect x="1094" y="250" width="30" height="7" rx="3.5"/>
+        <circle cx="1084" cy="272" r="4"/><rect x="1094" y="268" width="40" height="7" rx="3.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

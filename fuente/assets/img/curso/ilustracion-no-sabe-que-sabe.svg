@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img"
+     aria-label="Dos escenas en el mostrador de una agencia de viajes. En la primera, el jefe de counter está quieto detrás del mostrador frente a un formulario en blanco que le entrega un analista. En la segunda, el mismo analista está a su lado mientras él trabaja: en el tablero de cupos de un tour, con seis plazas ocupadas, el jefe coloca un boleto amarillo de más, fuera del tablero, y el analista lo anota en su cuaderno.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · gov-u01-irp · tema 1 (cuerpo · 1.1, después de P80)
+       Concepto (DI, P80): «Un jefe de counter sabe perfectamente cuándo conviene sobrevender un tour, pero no sabe
+       que sabe; no lo escribirá en un formulario ni lo dirá si usted pregunta “¿qué requisitos tiene?”. Lo dirá si
+       usted lo acompaña mientras trabaja…». El minibús del tablero es inferencia visual de «tour» y «cupos».
+       La otra vía de P80 («si le pide que narre la última vez…») queda en el texto.
+       Único amarillo: el boleto de más (lo que sabe y no sabe que sabe). Sin texto. Guion en insumos/ILUSTRACIONES.md. -->
+  <defs>
+    <linearGradient id="ilu-no-sabe-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-no-sabe-corte"><rect width="1200" height="420" rx="18"/></clipPath>
+    <filter id="ilu-no-sabe-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-no-sabe-corte)">
+    <rect width="1200" height="420" fill="url(#ilu-no-sabe-fondo)"/>
+
+    <!-- Las dos tarjetas -->
+    <g filter="url(#ilu-no-sabe-sombra)" fill="#FFFFFF">
+      <rect x="60" y="36" width="500" height="348" rx="16"/>
+      <rect x="640" y="36" width="500" height="348" rx="16"/>
+    </g>
+    <path d="M584 210H616M606 200L616 210L606 220" fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+
+    <!-- ══ Escena 1: el formulario ══ -->
+    <!-- el jefe de counter, quieto, detrás del mostrador -->
+    <circle cx="420" cy="180" r="22" fill="#FFFFFF" stroke="#00417B" stroke-width="6"/>
+    <path d="M398 178A22 22 0 0 1 440 166Q426 174 398 178Z" fill="#00417B" transform="scale(-1 1) translate(-840 0)"/>
+    <path d="M388 290V238Q388 208 420 208Q452 208 452 238V290Z" fill="#00417B"/>
+    <!-- el mostrador -->
+    <rect x="250" y="282" width="290" height="16" rx="6" fill="#1C4578"/>
+    <rect x="262" y="298" width="266" height="62" fill="#B5E3EF" opacity=".6"/>
+    <!-- el formulario en blanco, sobre el mostrador -->
+    <g transform="rotate(-6 330 282)">
+      <rect x="296" y="196" width="80" height="88" rx="6" fill="#E8EDF5" stroke="#00417B" stroke-width="2.5"/>
+      <g fill="none" stroke="#00417B" stroke-width="2" stroke-dasharray="3 5" opacity=".6">
+        <rect x="308" y="212" width="56" height="14" rx="3"/>
+        <rect x="308" y="236" width="56" height="14" rx="3"/>
+        <rect x="308" y="260" width="56" height="14" rx="3"/>
+      </g>
+    </g>
+    <!-- el analista, del otro lado, ofrece el formulario -->
+    <circle cx="170" cy="176" r="22" fill="#FFFFFF" stroke="#3A93D0" stroke-width="6"/>
+    <path d="M148 174A22 22 0 0 1 190 162Q176 170 148 174Z" fill="#3A93D0" transform="scale(-1 1) translate(-340 0)"/>
+    <path d="M138 360V234Q138 204 170 204Q202 204 202 234V360Z" fill="#3A93D0"/>
+    <path d="M196 228L282 250" stroke="#3A93D0" stroke-width="13" stroke-linecap="round"/>
+
+    <!-- ══ Escena 2: acompañarlo mientras trabaja ══ -->
+    <!-- el tablero de cupos del tour -->
+    <rect x="770" y="66" width="250" height="70" rx="10" fill="#E8EDF5" stroke="#00417B" stroke-width="3"/>
+    <!-- minibús: el tour -->
+    <g transform="translate(786 84)">
+      <rect width="44" height="26" rx="6" fill="#00417B"/>
+      <rect x="6" y="5" width="10" height="8" rx="2" fill="#FFFFFF"/>
+      <rect x="20" y="5" width="10" height="8" rx="2" fill="#FFFFFF"/>
+      <circle cx="11" cy="28" r="5" fill="#132B41"/><circle cx="33" cy="28" r="5" fill="#132B41"/>
+    </g>
+    <!-- seis plazas, todas ocupadas -->
+    <g fill="#3A93D0">
+      <rect x="846" y="84" width="22" height="34" rx="4"/>
+      <rect x="874" y="84" width="22" height="34" rx="4"/>
+      <rect x="902" y="84" width="22" height="34" rx="4"/>
+      <rect x="930" y="84" width="22" height="34" rx="4"/>
+      <rect x="958" y="84" width="22" height="34" rx="4"/>
+      <rect x="986" y="84" width="22" height="34" rx="4"/>
+    </g>
+    <!-- el boleto de más, fuera del tablero: ÚNICO AMARILLO -->
+    <g transform="rotate(10 1052 100)">
+      <rect x="1040" y="80" width="26" height="40" rx="4" fill="#F0B443"/>
+      <line x1="1040" y1="96" x2="1066" y2="96" stroke="#132B41" stroke-width="2" stroke-dasharray="3 3" opacity=".5"/>
+    </g>
+    <!-- el jefe de counter, trabajando: coloca el boleto -->
+    <circle cx="990" cy="190" r="22" fill="#FFFFFF" stroke="#00417B" stroke-width="6"/>
+    <path d="M968 188A22 22 0 0 1 1010 176Q996 184 968 188Z" fill="#00417B" transform="scale(-1 1) translate(-1980 0)"/>
+    <path d="M958 290V248Q958 218 990 218Q1022 218 1022 248V290Z" fill="#00417B"/>
+    <path d="M1016 238L1049 126" stroke="#00417B" stroke-width="13" stroke-linecap="round"/>
+    <!-- el analista, a su lado, anota -->
+    <circle cx="830" cy="196" r="22" fill="#FFFFFF" stroke="#3A93D0" stroke-width="6"/>
+    <path d="M808 194A22 22 0 0 1 850 182Q836 190 808 194Z" fill="#3A93D0" transform="scale(-1 1) translate(-1660 0)"/>
+    <path d="M798 290V254Q798 224 830 224Q862 224 862 254V290Z" fill="#3A93D0"/>
+    <g transform="rotate(-8 880 250)">
+      <rect x="856" y="232" width="46" height="40" rx="4" fill="#FFFFFF" stroke="#00417B" stroke-width="2.5"/>
+      <g fill="#00417B" opacity=".55">
+        <rect x="864" y="242" width="30" height="4" rx="2"/>
+        <rect x="864" y="251" width="24" height="4" rx="2"/>
+        <rect x="864" y="260" width="28" height="4" rx="2"/>
+      </g>
+    </g>
+    <path d="M852 262L874 258" stroke="#3A93D0" stroke-width="11" stroke-linecap="round"/>
+    <!-- el mostrador: los dos del mismo lado -->
+    <rect x="700" y="282" width="400" height="16" rx="6" fill="#1C4578"/>
+    <rect x="712" y="298" width="376" height="62" fill="#B5E3EF" opacity=".6"/>
+  </g>
+</svg>

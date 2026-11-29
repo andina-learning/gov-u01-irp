@@ -1,0 +1,68 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Eyebrow: el número de la unidad. Título: el encabezado literal del DI, «Introducción»,
+             sin título editorial (decisión del 2026-10-10, la de Scala; INSTITUCION §2).
+             Sin párrafo de apertura (.ova-screen__lead): el Word no distingue el primer párrafo de los
+             demás; los cinco van en cuerpo, como en gov-u02-sub (arquitecto, 2026-11-28). -->
+        <div class="ova-screen__eyebrow">Unidad 1</div>
+        <h1 class="ova-screen__title">Introducción</h1>
+      </header>
+
+      <!-- P54, P56, P58, P60 y P61 · literales, cuerpo. Plan aprobado por el arquitecto (2026-11-28).
+           P60 («Conviene anticipar el recorrido…») va como un solo párrafo, como en el Word.
+           ERRORES-ORIGEN F1 (abierta, no bloquea): los temas 1 y 2 remiten a un «reto de apertura» y a
+           Andes Travel que esta sección del Word no trae; no se agrega nada. -->
+      <p data-reveal>El ejercicio profesional del ingeniero de <em>software</em> en el Perú ha cambiado de naturaleza. Las organizaciones ya no compiten por tener un sistema, sino por la capacidad de modificarlo rápido, demostrar que cumple obligaciones legales y sostenerlo cuando la demanda crece de forma irregular. En el ecosistema del Cusco y del sur andino conviven operadores turísticos, cooperativas de ahorro y crédito, empresas agroindustriales, clínicas privadas y entidades públicas que dependen de plataformas construidas hace años, con reglas de negocio dispersas en el código, integraciones frágiles con servicios del Estado y equipos pequeños que asumen a la vez el análisis, el desarrollo y la operación. En ese escenario, la decisión más costosa rara vez es el lenguaje de programación: es la estructura que se le da al sistema y la calidad con que se entendieron los requisitos que la motivaron.</p>
+      <p data-reveal>Esta asignatura aborda ese problema. Su propósito es desarrollar en usted la capacidad de diseñar arquitecturas de <em>software</em> basadas en requisitos funcionales y no funcionales, patrones arquitectónicos y principios de ingeniería de calidad. A lo largo de las tres unidades trabajará la ingeniería de requisitos avanzada, los patrones de diseño y arquitectura, las arquitecturas modernas (microservicios, orientadas a eventos y CQRS), el diseño del dominio mediante <em>Domain-Driven Design</em> y el aseguramiento de la calidad arquitectónica mediante registros de decisión, funciones de aptitud y revisiones de arquitectura.</p>
+      <p data-reveal>La unidad 1 se concentra en el resultado de aprendizaje 1.1.1: diseñar la arquitectura de un sistema de <em>software</em> aplicando un patrón arquitectónico (<em>Clean Architecture</em> o Hexagonal) y principios SOLID, a partir de la elicitación y el modelado de requisitos de un caso real. La evidencia que permitirá comprobar ese logro es doble: una especificación de requisitos trazable, con requisitos bien formados y verificables, y un diseño arquitectónico coherente en el que cada decisión estructural pueda rastrearse hasta el requisito que la justifica.</p>
+
+      <!-- Ilustración de cuerpo (.ova-ilustracion), aprobada por el arquitecto (2026-11-28). Concepto: P58,
+           «cada decisión estructural pueda rastrearse hasta el requisito que la justifica»; va después
+           del párrafo que ilustra. EDITORIAL · el pie y el texto alternativo no vienen del DI.
+           Guion en insumos/ILUSTRACIONES.md -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-rastrear-hasta-el-requisito.svg" alt="A la izquierda, una hoja con una lista de cinco requisitos; uno de ellos está resaltado en amarillo. A la derecha, un tablero con el diseño de un sistema: cinco cajas unidas por líneas. Una persona señala el tablero y, desde la caja del centro, una línea punteada cruza hasta la hoja y termina en el requisito amarillo." />
+        <figcaption>A la izquierda, la especificación de requisitos; a la derecha, el diseño arquitectónico: la línea va de una decisión estructural al requisito que la justifica.</figcaption>
+      </figure>
+
+      <p data-reveal>Conviene anticipar el recorrido. La unidad se desarrolla en tres temas encadenados. El primero trabaja la ingeniería de requisitos avanzada: cómo se elicita, cómo se modela y cómo se hace trazable un requisito según la norma ISO/IEC/IEEE 29148:2018. El segundo aborda los patrones de diseño: el catálogo clásico conocido como GoF, los principios SOLID y las dos arquitecturas limpias que la asignatura adopta como referencia. El tercero cierra el circuito: cómo se pasa de un conjunto de requisitos a decisiones arquitectónicas defendibles y cómo los requisitos no funcionales determinan la calidad de la arquitectura resultante.</p>
+      <p data-reveal>Para aprovechar la unidad se espera de usted una participación activa: lectura previa de los materiales obligatorios, asistencia a las sesiones sincrónicas con preguntas concretas sobre su contexto laboral y aplicación inmediata de cada concepto a un sistema que usted conozca. No se requieren prerrequisitos formales, pero sí se asume familiaridad con programación orientada a objetos y con el ciclo de vida del <em>software</em>. El criterio de éxito es sencillo de enunciar y exigente de cumplir: al terminar la unidad, usted debe poder tomar un requisito cualquiera de su organización y explicar, con evidencia, qué decisión arquitectónica lo satisface, por qué se eligió esa alternativa y cómo se comprobará que funciona.</p>
+
+      <section class="ua-seccion" id="que-va-a-lograr" data-reveal>
+        <h2 class="ua-seccion__titulo">¿Qué va a lograr <span class="ua-suave">en esta</span> <span class="ua-remate">unidad</span>?</h2>
+        <!-- DISEÑO: Bloque destacado - sin fondo (catálogo): los cuatro campos del DI, rótulo y párrafo
+             literales, misma pieza para todos; el resultado de aprendizaje se ve igual que en «Contenido
+             de la unidad». Los iconos son decorativos. Como gov-u02-sub y gov-u03-dcc. En el Word los
+             cuatro rótulos van sin negrilla: son el título de la pieza. -->
+        <div class="ova-campos">
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:target" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">Resultado de aprendizaje</h4>
+            <p>Diseña la arquitectura de un sistema de <em>software</em> aplicando patrones arquitectónicos (<em>Clean Architecture</em> o Hexagonal) y principios SOLID, a partir de la elicitación y el modelado de requisitos funcionales y no funcionales de un caso real.</p>
+          </div>
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:account-group-outline" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">Público objetivo</h4>
+            <p>Profesionales participantes de la Maestría en Ingeniería de Sistemas con mención en Ingeniería de Software de la Escuela de Posgrado, en el contexto peruano.</p>
+          </div>
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:school-outline" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">¿Qué va a aprender?</h4>
+            <p>Diseñar soluciones de <em>software</em> complejas, escalables y seguras aplicando patrones de arquitectura, ingeniería de requisitos y principios de calidad, para desarrollar sistemas que respondan a las necesidades del ecosistema tecnológico regional e industrial.</p>
+          </div>
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:file-check-outline" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">Evidencia de la unidad</h4>
+            <p>Especificación de requisitos funcionales y no funcionales de un caso real, con matriz de trazabilidad, y diseño arquitectónico (vistas, puertos y adaptadores, asignación de responsabilidades) que evidencie coherencia interna con el patrón elegido y con los principios SOLID.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- «Desarrollo de contenidos» (P76): separador estructural del Word antes de los temas; no se
+           maqueta, como en gov-u02-sub. -->
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/gov-u01-irp · introduccion). No toca el motor ni la piel. */
+  /* Lupa de la ilustración colgada de la esquina en el celular, igual que en tema1: dentro del dibujo quedaba sobre la cabeza de la persona (revisión del diagramador, arquitecto 2026-11-28). Candidata a la piel de Andina por REQ. */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
+</style>

@@ -1,0 +1,729 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Eyebrow: el numeral del tema; título literal del DI (P804). Sin lead: el DI no trae propósito del
+             tema (arquitecto, 2026-11-25, el mismo criterio en los tres temas). -->
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Diseño arquitectónico a partir de requisitos</h1>
+      </header>
+
+      <p data-reveal>Hasta aquí usted tiene dos cosas: requisitos trazables y un repertorio de patrones y principios. Falta el puente entre ambas, y ese puente es donde se juega la competencia profesional del arquitecto. Conviene volver a Andes Travel. Sobre la mesa hay cuarenta y ocho requisitos aprobados. La pregunta que el equipo debe responder no es «¿cómo implementamos los cuarenta y ocho?», sino «¿cuáles de estos cuarenta y ocho determinan la estructura del sistema?». La respuesta honesta suele ser: menos de diez. Identificar esos pocos y decidir sobre ellos con evidencia es el trabajo que este tema desarrolla.</p>
+
+      <section class="ua-seccion" id="tema3-1" data-reveal>
+        <h2 class="ua-seccion__titulo">3.1 De los requisitos a las decisiones arquitectónicas</h2>
+      </section>
+
+      <p data-reveal>Los requisitos que condicionan la estructura del sistema reciben el nombre de <strong>requisitos arquitectónicamente significativos</strong> (en la literatura anglosajona, <em>Architecturally Significant Requirements</em> o ASR). Un requisito es arquitectónicamente significativo cuando su satisfacción exige una decisión estructural y cuando cambiarlo más adelante obligaría a modificar varios componentes a la vez. La mayoría de los requisitos funcionales no cumple esa condición: puede implementarse en casi cualquier estructura razonable. En cambio, un requisito que exija responder en menos de dos segundos con diez mil usuarios concurrentes, o mantener la operación cuando un servicio externo no responde, o segregar los datos de ciudadanos extranjeros, sí la cumple.</p>
+      <p data-reveal>En la práctica del diseño arquitectónico, estos requisitos se organizan bajo la noción de <strong><em>drivers</em> arquitectónicos</strong> o impulsores de diseño, que el método propuesto por el Software Engineering Institute agrupa en cuatro categorías (Wojcik et al., 2006).</p>
+
+      <!-- Tarjetas con icono - centrado (catálogo). «Tarjeta N» no se muestra. Iconos de las notas del Word:
+           engranaje, medalla, candado, lupa. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Las cuatro categorías de <em>drivers</em> arquitectónicos</strong></h3>
+      <div class="ova-tarjetas ova-tarjetas--centradas ova-tarjetas--parejas" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__avatar"><iconify-icon icon="mdi:cog-outline"></iconify-icon></div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Requisitos funcionales primarios</strong></h4>
+            <p>Las funciones sin las cuales el sistema carece de sentido.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__avatar"><iconify-icon icon="mdi:medal-outline"></iconify-icon></div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Requisitos de atributo de calidad</strong></h4>
+            <p>Expresados como escenarios.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__avatar"><iconify-icon icon="mdi:lock-outline"></iconify-icon></div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Restricciones</strong></h4>
+            <p>Decisiones ya tomadas fuera del equipo y no negociables.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__avatar"><iconify-icon icon="mdi:magnify"></iconify-icon></div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Preocupaciones arquitectónicas</strong></h4>
+            <p>Asuntos que el arquitecto debe resolver aunque nadie los haya pedido explícitamente, como la estructura general de módulos, la gestión de configuración o el manejo de errores transversales.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>La distinción entre requisito y restricción merece atención, porque los equipos la tratan mal.</p>
+
+      <!-- Lista de viñetas (catálogo) -->
+      <ul class="ova-vinetas" data-reveal>
+        <li><strong>Requisito.</strong> Admite alternativas de solución. Que el sistema deba emitir comprobantes electrónicos válidos ante la SUNAT es un requisito: admite desarrollo propio contra los servicios de la SUNAT, integración con un Operador de Servicios Electrónicos o uso del sistema de emisión del contribuyente.</li>
+        <li><strong>Restricción.</strong> No admite alternativas. Que el comprobante deba estar en formato XML bajo el estándar UBL 2.1 y firmado digitalmente es una restricción impuesta desde afuera.</li>
+      </ul>
+
+      <p data-reveal>Confundirlas produce dos patologías opuestas: evaluar alternativas inexistentes, o cerrar un espacio de solución que estaba abierto.</p>
+      <p data-reveal>Para Andes Travel, el inventario de <em>drivers</em> quedaría así: como funciones primarias, la creación y confirmación de reservas con control de cupo y la emisión de comprobantes; como atributos de calidad críticos, la disponibilidad del canal de venta en temporada alta, la recuperabilidad frente a la indisponibilidad del OSE, la modificabilidad de las reglas de tarificación y la seguridad de los datos de los pasajeros; como restricciones, los formatos y plazos tributarios, el contrato ya firmado con el OSE, la base de datos relacional existente y el presupuesto aprobado; y como preocupaciones, la estructura modular, el manejo de errores y la observabilidad mínima.</p>
+
+      <!-- Etiqueta en línea, como el Word (arquitecto, 2026-11-25): párrafo con su etiqueta en negrilla -->
+      <p data-reveal><strong>Importante.</strong> Los atributos de calidad suelen ejercer una influencia decisiva sobre la arquitectura, aunque las funciones también pueden introducir decisiones estructurales. Esta afirmación tiene una consecuencia práctica: un documento de requisitos que solo contiene funcionalidades, por extenso que sea, puede resultar insuficiente para diseñar. Si al revisar una especificación usted encuentra doscientas historias de usuario y ninguna medida de disponibilidad, tiempo de respuesta o volumen esperado, no tiene un problema de detalle sino de completitud: faltan los requisitos que pueden condicionar la estructura. Antes de diseñar, exíjalos; si el negocio no puede proporcionarlos, dedúzcalos de los datos operativos disponibles y valide esas hipótesis con los interesados.</p>
+
+      <!-- Ilustración de cuerpo (.ova-ilustracion), aprobada por el arquitecto (2026-11-28). Concepto: P840 («Importante.»),
+           «doscientas historias de usuario y ninguna medida de disponibilidad, tiempo de respuesta o volumen esperado».
+           No repite las Figuras 2 a 4 ni la ruta del ADD (regla 8). EDITORIAL · el pie y el texto alternativo no vienen
+           del DI. Guion en insumos/ILUSTRACIONES.md -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-ninguna-medida.svg" alt="Una persona revisa una especificación detrás de una mesa. A su izquierda, cinco pilas altas de tarjetas: las historias de usuario; tiene una en la mano. A su derecha, un tablero amarillo con tres medidores en blanco, sin aguja: no hay ninguna medida de disponibilidad, tiempo de respuesta ni volumen esperado." />
+        <figcaption>Doscientas historias de usuario y ninguna medida de disponibilidad, tiempo de respuesta o volumen esperado: faltan los requisitos que pueden condicionar la estructura.</figcaption>
+      </figure>
+
+      <p data-reveal>Con los <em>drivers</em> identificados, el diseño procede por iteraciones. El Método de Diseño Dirigido por Atributos (ADD) propuesto por el Software Engineering Institute organiza ese trabajo de manera reproducible (Wojcik et al., 2006).</p>
+
+      <!-- Ruta en zigzag - con iconos (catálogo), tal cual (arquitecto, 2026-11-25): el icono va en lugar del número;
+           «Paso N» no se muestra. Iconos de las notas del Word. -->
+      <h4 class="ova-rotulo" data-reveal><strong>Una iteración del Método de Diseño Dirigido por Atributos (ADD)</strong></h4>
+      <ol class="ova-ruta ova-ruta--texto ova-ruta--iconos" data-reveal>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true"><iconify-icon icon="mdi:cursor-default-click-outline"></iconify-icon></span>
+          <div class="ova-ruta__texto"><h4><strong>Seleccionar un elemento</strong></h4><p>Se selecciona un elemento del sistema a diseñar.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true"><iconify-icon icon="mdi:compass-outline"></iconify-icon></span>
+          <div class="ova-ruta__texto"><h4><strong>Identificar los <em>drivers</em></strong></h4><p>Se identifican los <em>drivers</em> que aplican a ese elemento.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true"><iconify-icon icon="mdi:lightbulb-outline"></iconify-icon></span>
+          <div class="ova-ruta__texto"><h4><strong>Elegir conceptos de diseño</strong></h4><p>Se eligen tácticas, patrones o tecnologías que satisfagan esos <em>drivers</em>.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true"><iconify-icon icon="mdi:toy-brick-outline"></iconify-icon></span>
+          <div class="ova-ruta__texto"><h4><strong>Instanciar los elementos</strong></h4><p>Se instancian los elementos arquitectónicos asignándoles responsabilidades e interfaces.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true"><iconify-icon icon="mdi:pencil-ruler"></iconify-icon></span>
+          <div class="ova-ruta__texto"><h4><strong>Esbozar la vista</strong></h4><p>Se esboza la vista resultante.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true"><iconify-icon icon="mdi:book-marker-outline"></iconify-icon></span>
+          <div class="ova-ruta__texto"><h4><strong>Registrar y repetir</strong></h4><p>Se registra la decisión y la información pendiente; luego se repite hasta que todos los <em>drivers</em> significativos han sido atendidos.</p></div>
+        </li>
+      </ol>
+
+      <p data-reveal>Se trata de una referencia metodológica de 2006 cuya pertinencia se justifica porque sigue siendo la formulación pública más completa y gratuita del método, y porque su lógica iterativa se mantiene en las versiones posteriores. El método no promete una arquitectura óptima: promete una arquitectura <strong>justificada</strong>, en la que cada elemento existe porque un <em>driver</em> lo exigía y cada decisión deja rastro. Esa es la diferencia entre diseñar y dibujar.</p>
+      <p data-reveal>El instrumento que captura ese rastro es el <strong>registro de decisión arquitectónica</strong> o ADR, por sus siglas en inglés. En su formato original, propuesto por Michael Nygard (2011), un ADR es un documento breve, numerado e inmutable, con cinco secciones: <strong>título</strong>, <strong>estado</strong> (propuesta, aceptada, reemplazada), <strong>contexto</strong> (las fuerzas en juego, incluidos los requisitos y restricciones que aplican), <strong>decisión</strong> (lo que se decidió, en voz activa) y <strong>consecuencias</strong> (lo que resulta de la decisión, tanto lo favorable como lo desfavorable y lo neutro). La unidad 3 profundizará en su uso para el aseguramiento de la calidad arquitectónica; aquí interesa como eslabón final de la cadena de trazabilidad.</p>
+
+      <!-- Ilustración de cuerpo (.ova-ilustracion), aprobada por el arquitecto (2026-11-28). Concepto: P872, el ADR:
+           «un documento breve, numerado e inmutable, con cinco secciones». No dibuja la cadena del párrafo siguiente
+           ni repite las Figuras 2 a 4, la ruta del ADD o la ilustración de la introducción (regla 8). EDITORIAL · el pie,
+           el texto alternativo y las marcas de más, menos y círculo no vienen del DI. Guion en insumos/ILUSTRACIONES.md -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-rastro-de-decisiones.svg" alt="Tres hojas cortas cuelgan en fila de un riel, numeradas con uno, dos y tres puntos. Las tres tienen las mismas cinco partes: un título, una etiqueta de estado, un bloque de contexto, una franja con la decisión y tres renglones de consecuencias, marcados con más, menos y un círculo. Las dos primeras llevan un candado. Una persona cuelga la tercera, cuya franja de decisión es amarilla." />
+        <figcaption>Cada decisión deja su registro: un documento breve, numerado e inmutable, con título, estado, contexto, decisión y consecuencias.</figcaption>
+      </figure>
+      <!-- La cadena en negrilla está dentro de un control de contenido del Word (w:sdt): va literal -->
+      <p data-reveal>Toda decisión debe poder reconstruirse en ambos sentidos: <strong><em>driver</em> o requisito → alternativas → decisión adoptada → consecuencias (incluido al menos un costo) → mecanismo de verificación</strong>.</p>
+      <p data-reveal>Si uno de los eslabones no puede documentarse, la decisión requiere revisión antes de considerarse suficientemente fundamentada. A continuación, se presenta la cadena completa aplicada al caso, que es el producto que usted deberá construir en su propia evidencia.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 7, con Nota y Fuente del DI -->
+      <figure class="ova-apa-tabla ova-apa-tabla--codigos" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 7</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Cadena de derivación de requisito a decisión arquitectónica en el caso Andes Travel Perú S.A.C.</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong><em>Driver</em> (ID y tipo)</strong></th><th><strong>Atributo de calidad comprometido</strong></th><th><strong>Táctica o patrón seleccionado</strong></th><th><strong>Decisión arquitectónica registrada</strong></th><th><strong>Alternativa descartada y razón</strong></th><th><strong>Evidencia de cumplimiento</strong></th></tr></thead>
+          <tbody>
+          <tr><td>REQ-FAC-012 (funcional con restricción normativa)</td><td>Fiabilidad: recuperabilidad ante fallo de servicio externo</td><td>Táctica de recuperación: reintento con espera creciente y cola de pendientes</td><td>ADR-004: la emisión electrónica se desacopla mediante una cola persistente; el caso de uso confirma la venta aunque el OSE no responda</td><td>Llamada síncrona bloqueante: descartada porque haría depender la venta de la disponibilidad de un tercero</td><td>Prueba de contingencia con OSE simulado no disponible; verificación de envío dentro de plazo</td></tr>
+          <tr><td>REQ-TAR-004 (funcional)</td><td>Mantenibilidad: modificabilidad</td><td>Patrón <em>Strategy</em> con puerto definido en el dominio</td><td>ADR-002: las reglas de tarifa se implementan como estrategias por canal, seleccionadas en un punto único</td><td>Condicionales por canal en el caso de uso: descartada por violar el principio abierto-cerrado</td><td>Alta de un canal nuevo sin modificar el caso de uso; cobertura de pruebas de reglas sin base de datos</td></tr>
+          <tr><td>REQ-DIS-001 (atributo de calidad)</td><td>Fiabilidad: disponibilidad en temporada alta</td><td>Táctica de gestión de recursos: separación del canal de venta y escalado horizontal del componente de consulta</td><td>ADR-006: la consulta de disponibilidad se sirve desde un componente independiente con caché de corta vigencia</td><td>Escalar el monolito completo: descartada por costo y por acoplar el ciclo de despliegue</td><td>Prueba de carga con el pico histórico multiplicado por un factor de holgura acordado</td></tr>
+          <tr><td>REQ-PDP-007 (restricción normativa)</td><td>Seguridad: responsabilidad y trazabilidad</td><td>Táctica de detección: registro de auditoría inmutable de accesos a datos personales</td><td>ADR-008: todo acceso a datos de pasajeros se registra con identidad, propósito y marca temporal</td><td>Registro únicamente de escrituras: descartada por insuficiente frente a la obligación de acreditar el tratamiento</td><td>Inspección del registro y simulacro documentado de notificación de incidente</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Cada fila de esta tabla constituye un enlace de trazabilidad hacia adelante desde la matriz de la Tabla 3. La columna de alternativa descartada es obligatoria: una decisión sin alternativa evaluada no es una decisión, es una preferencia.</p>
+        <p class="ova-apa-tabla__nota"><strong>Fuente:</strong> elaboración propia a partir de Wojcik et al. (2006), Nygard (2011) y Bass et al. (2021).</p>
+      </figure>
+
+      <p data-reveal>Las siguientes figuras amplían esa lógica: cómo nacen los requisitos a partir de riesgos y alternativas, cómo se relacionan entre sí y cómo se asignan a los niveles de la arquitectura.</p>
+
+      <!-- Subtítulo en negrilla del Word, sin rótulo de componente, con su párrafo -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Riesgos y alternativas</strong></h4>
+      <!-- Las dos cadenas en negrilla están dentro de un control de contenido del Word (w:sdt): van literales -->
+      <p data-reveal>Presenta cómo una <strong>alternativa de solución</strong> puede producir determinados requisitos y, al mismo tiempo, generar consecuencias o restricciones. La lógica principal es <strong>riesgo u oportunidad → mitigación o crecimiento → requisito</strong>, y también <strong>alternativas → requisitos → consecuencias</strong>. Una decisión arquitectónica no solo produce beneficios: también puede introducir nuevas restricciones o consecuencias.</p>
+
+      <!-- Imagen con leyenda (catálogo) · DESVIACIÓN DEL DI: el Word rotula «Figura» (arquitecto, 2026-11-25, como
+           gov-u01-dcc). Texto alternativo oficial. Sin «Fuente:» en el Word. ERRORES-ORIGEN P1 (no bloquea): la figura
+           llegó sin bloque de diseño gráfico; trae una matriz y «Consecuencias inherentes» que el Word no escribe y se
+           titula por dentro «Riesgos, oportunidades, alternativas y requisitos»: va tal cual. -->
+      <figure class="ova-figura ova-figura--plana ova-figura--desliza" data-reveal>
+        <div class="ova-figura__hero ova-ampliada__lienzo">
+          <img src="assets/img/curso/02_fig_arquitecturaeingenieriadesoftware.webp"
+               alt="Figura sobre la relación entre riesgos, oportunidades y requisitos de software, que incluye estrategias de mitigación, evaluación de alternativas, criterios de selección y consecuencias de las decisiones arquitectónicas." />
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Figura 2.</strong> <em>Riesgos y alternativas.</em>
+        </figcaption>
+      </figure>
+
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Trazabilidad de requisitos</strong></h4>
+      <p data-reveal>Relaciona el requisito de negocio (<em>Business Requirement</em>) con el requisito del sistema, el caso de uso o el atributo de calidad (<em>System Requirement</em>, <em>Use Case</em>, <em>Quality Attribute</em>); este, con el requisito funcional de <em>software</em> (<em>Software Functional Requirement</em>), y este, con la arquitectura, la interfaz de usuario o el diseño funcional. Además, los vincula con la regla de negocio, la solicitud de cambio, las pruebas del sistema y las tareas del plan del proyecto. Permite responder: <strong>¿de dónde salió este requisito?, ¿qué lo modifica?, ¿cómo se implementa?, ¿cómo se verifica?</strong></p>
+
+      <!-- Imagen con leyenda (catálogo) · DESVIACIÓN DEL DI: el Word rotula «Figura» (arquitecto, 2026-11-25).
+           Texto alternativo oficial. ERRORES-ORIGEN F6 (no bloquea): la caja oscura de abajo dice «Requisito funcional
+           de (Software Functional Requirement)»; errata menor del diseñador, la figura va igual. -->
+      <figure class="ova-figura ova-figura--plana ova-figura--desliza" data-reveal>
+        <div class="ova-figura__hero ova-ampliada__lienzo">
+          <img src="assets/img/curso/03_fig_arquitecturaeingenieriadesoftware.webp"
+               alt="Figura de trazabilidad de requisitos de software que relaciona requisitos de negocio, reglas de negocio, requisitos del sistema, solicitudes de cambio, diseño de arquitectura, pruebas del sistema y tareas del proyecto." />
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Figura 3.</strong> <em>Trazabilidad de requisitos.</em>
+        </figcaption>
+      </figure>
+
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Requisitos y arquitectura</strong></h4>
+      <p data-reveal>Relaciona tipos de requisitos con niveles de arquitectura: los requisitos funcionales con la arquitectura funcional, los requisitos del sistema con la arquitectura lógica y los requisitos de <em>hardware</em> con la arquitectura física. Distingue además entre el enlace de requisito (<em>Requirement Link</em>), relación de trazabilidad entre requisito y arquitectura, y el enlace de asignación (<em>Allocation Link</em>), asignación de un elemento a otro.</p>
+
+      <!-- Imagen con leyenda (catálogo) · DESVIACIÓN DEL DI: el Word rotula «Figura» (arquitecto, 2026-11-25).
+           Texto alternativo oficial. -->
+      <figure class="ova-figura ova-figura--plana ova-figura--desliza" data-reveal>
+        <div class="ova-figura__hero ova-ampliada__lienzo">
+          <img src="assets/img/curso/04_fig_arquitecturaeingenieriadesoftware.webp"
+               alt="Figura sobre la relación entre los tipos de requisitos de software y los niveles de arquitectura, que incluye requisitos funcionales, del sistema y de hardware, vinculados con las arquitecturas funcional, lógica y física." />
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Figura 4.</strong> <em>Requisitos y arquitectura.</em>
+        </figcaption>
+      </figure>
+
+      <p data-reveal>Para que usted reconozca el formato en su forma concreta, y no solo en su descripción, conviene analizar una decisión redactada completa. Así se vería el registro correspondiente a la primera fila de la Tabla 7.</p>
+
+      <!-- Acordeón (catálogo). «Ítem N» no se muestra. Llamado literal del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>ADR-004. Desacoplar la emisión electrónica del comprobante mediante cola persistente</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Despliegue cada sección para conocer su contenido.</p>
+      <div class="ova-acordeon" data-reveal>
+        <div class="ova-acordeon__item is-open">
+          <button class="ova-acordeon__head"><span><strong>Estado y contexto: requisito y escenario</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Aceptada (12/05/2026).</p><p>El requisito REQ-FAC-012 obliga a transmitir la factura al Operador de Servicios Electrónicos dentro del plazo regulado por la administración tributaria. El escenario ESC-02 establece que, ante una indisponibilidad del operador de hasta cuatro horas en horario de venta, ninguna venta debe rechazarse y la totalidad de los comprobantes debe transmitirse dentro del plazo.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Contexto: condiciones del proyecto</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>El contrato con el operador ya está firmado y no será renegociado en esta fase. El equipo dispone de un motor de colas gestionado dentro del presupuesto aprobado y de experiencia previa en su operación.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Decisión</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>El caso de uso «Emitir comprobante» persiste el comprobante en estado pendiente y publica una orden de envío en una cola durable; un componente consumidor realiza la transmisión con reintentos de espera creciente y registra la constancia de recepción. La confirmación de la venta no depende de la respuesta del operador.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Consecuencias para la venta</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>a) La venta se completa aunque el operador no responda, lo que satisface ESC-02.</p><p>b) El estado del comprobante deja de ser inmediato, por lo que la interfaz del <em>counter</em> debe presentar el estado «en proceso» y su resolución posterior.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Consecuencias operativas</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>c) Se incorpora un componente de infraestructura adicional que debe monitorearse y cuyo fallo silencioso sería crítico. d) El consumidor debe ser idempotente para evitar duplicados tras un reintento. e) Se requiere un proceso de conciliación diaria que detecte comprobantes pendientes próximos a vencer el plazo y alerte a contabilidad.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Verificación</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Prueba de contingencia con operador simulado no disponible durante cuatro horas, midiendo la proporción de comprobantes transmitidos dentro del plazo y el número de ventas rechazadas por esta causa.</p></div></div>
+        </div>
+      </div>
+
+      <p data-reveal>Analice con atención las consecuencias. Contienen un beneficio, tres costos y una obligación operativa nueva. Ese equilibrio es la señal de una decisión analizada: las decisiones que solo enumeran ventajas no han sido sometidas a escrutinio. Note además que las consecuencias (b) a (e) generan trabajo adicional que debe incorporarse a la planificación; si no se declara en el registro, aparecerá como sorpresa en la ejecución.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo), icono del ejemplo del catálogo para «Dato con evidencia» -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:chart-bar"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Dato con evidencia</strong></h4>
+            <p>Buchgeher et al. (2023), en un estudio de minería de repositorios publicado en <em>IEEE Access</em>, analizaron el uso de registros de decisión arquitectónica en proyectos de código abierto alojados en GitHub. El trabajo documenta que la práctica se ha extendido más allá de sus proponentes iniciales, pero que su aplicación es heterogénea: varía el formato, la granularidad y, sobre todo, la disciplina de mantenimiento a lo largo del tiempo. La lectura profesional de ese hallazgo es la siguiente: adoptar el formato es fácil; sostener la práctica es lo difícil. Si su organización decide incorporar registros de decisión, defina desde el inicio quién los escribe, en qué momento del flujo de trabajo y bajo qué criterio se considera que una decisión merece registrarse; sin esas tres definiciones, la práctica se abandona en pocos meses.</p>
+            <p class="ova-destacado__fuente"><strong>Fuente:</strong> Buchgeher et al. (2023).</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Para tener en cuenta.</strong> Al derivar decisiones desde los requisitos, tenga en cuenta que el momento de decidir también es una decisión. Existen decisiones que conviene tomar temprano porque son costosas de revertir —la partición de módulos, el modelo de consistencia de datos, el mecanismo de autenticación— y otras que conviene postergar deliberadamente hasta tener más información —la elección de un proveedor específico, el ajuste fino de un índice, la biblioteca de gráficos—. La práctica de mantener abiertas las decisiones reversibles mientras se cierran las irreversibles es una forma de gestionar riesgo, no una muestra de indecisión. Para aplicarla, clasifique cada decisión pendiente por dos ejes: costo de revertirla y costo de esperar. Decida primero donde ambos costos son altos.</p>
+      <p data-reveal>La analítica del diseño no termina en la elección: incluye anticipar cómo se degradará la decisión. Conviene hacer de manera explícita el ejercicio de las consecuencias de segundo orden. En Andes Travel, la decisión ADR-004 resuelve la recuperabilidad, pero obliga a monitorear una pieza nueva de infraestructura, a comunicar al cajero un estado que deja de ser inmediato, a garantizar idempotencia frente a reintentos y a conciliar diariamente los comprobantes atascados antes de que venza el plazo tributario. Ninguna de esas consecuencias invalida la decisión; todas deben estar escritas, porque una consecuencia no declarada reaparece como incidente.</p>
+      <p data-reveal><strong>Error frecuente.</strong> La decisión por tendencia: adoptar una tecnología o un estilo porque está en auge y construir después la justificación.</p>
+
+      <!-- Pestañas (catálogo), con icono. «Pestaña N» no se muestra. Llamado literal del Word. EDITORIAL · los iconos son
+           decorativos (los mismos en las dos series de «Error frecuente»). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Error frecuente: la decisión por tendencia</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--pildoras" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><iconify-icon icon="mdi:help-circle-outline"></iconify-icon> <strong>Por qué ocurre</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:alert-outline"></iconify-icon> <strong>Consecuencias</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:magnify"></iconify-icon> <strong>Cómo se detecta</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:wrench-outline"></iconify-icon> <strong>Cómo se corrige</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><p>Por presión del mercado laboral, por influencia de proveedores y porque los casos de éxito publicados suelen venir de organizaciones con otra escala, madurez operativa y tamaño de equipo.</p></div>
+          <div class="ova-tabs__panel"><p>Complejidad operativa que el equipo no puede sostener, costos de infraestructura desproporcionados y, con frecuencia, una migración de vuelta dos años después.</p></div>
+          <div class="ova-tabs__panel"><p>Pida el <em>driver</em> que la decisión atiende y la alternativa evaluada; si la respuesta apela a ventajas genéricas, sin referencia al requisito ni a una medición del contexto propio, la decisión no está fundada.</p></div>
+          <div class="ova-tabs__panel"><p>Exija, como condición de aprobación, que todo ADR declare el <em>driver</em> de origen, al menos una alternativa evaluada y un criterio de reversión.</p></div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> Una decisión arquitectónica cumple el estándar esperado cuando se verifican estos seis criterios.</p>
+
+      <!-- Lista de viñetas con cuadro (catálogo) -->
+      <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+        <li>Está registrada con identificador, fecha y estado, y es inmutable: si cambia, se escribe una nueva que la reemplaza.</li>
+        <li>Su contexto enuncia los <em>drivers</em> que la motivan, con los identificadores de requisito.</li>
+        <li>Documenta al menos una alternativa evaluada y la razón de su descarte.</li>
+        <li>Sus consecuencias incluyen al menos un efecto desfavorable o un costo asumido.</li>
+        <li>Tiene al menos un mecanismo de verificación: prueba, medición, revisión o regla automatizada.</li>
+        <li>La entiende un ingeniero que llegue al equipo dentro de un año sin haber participado en la discusión.</li>
+      </ul>
+
+      <p data-reveal>Si las consecuencias no incluyen ningún costo, la decisión no fue analizada: fue elegida.</p>
+      <p data-reveal><strong>Ejercicio desarrollado.</strong> Este ejercicio conecta la ingeniería de requisitos con la toma de decisiones arquitectónicas. La práctica consiste en demostrar que una decisión no aparece por preferencia técnica, sino como respuesta a un <em>driver</em>, después de comparar alternativas y anticipar consecuencias.</p>
+
+      <!-- Slider de pasos (catálogo). «Paso N:» no se muestra: el número lo pone el componente. Sin «Imagen sugerida»:
+           el texto ocupa todo el ancho. Llamado literal del Word.
+           ERRORES-ORIGEN F3 (Corregir, no bloquea): literal. «El driver es recuperar la transmisión…» está en los pasos 2
+           y 3; «El costo incluye monitoreo, conciliación y un estado pendiente visible.» cierra el paso 4 y es todo el 5. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Derive y registre una decisión arquitectónica desde un requisito</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada botón numerado para conocer su información.</p>
+      <div class="ova-tabs ova-tabs--pasos" data-reveal>
+        <p class="ova-tabs__situacion"><strong>Situación:</strong> REQ-FAC-012 exige transmitir el comprobante al proveedor externo dentro del plazo regulado. El servicio externo presenta indisponibilidades ocasionales y el sistema no puede perder el comprobante cuando esto ocurre. El equipo debate entre reintentar de forma inmediata dentro del caso de uso o desacoplar la transmisión mediante una cola persistente.</p>
+        <div class="ova-tabs__marco">
+          <div class="ova-tabs__nav">
+            <button class="ova-tabs__btn is-active"><span class="ova-tabs__num">1</span><span>Identifique requisito y escenario</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">2</span><span>Declare el <em>driver</em></span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">3</span><span>Compare las alternativas</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">4</span><span>Registre la decisión</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">5</span><span>Declare los costos</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">6</span><span>Defina la verificación</span></button>
+          </div>
+          <div class="ova-tabs__panels">
+            <div class="ova-tabs__panel is-active">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Identifique requisito y escenario</strong></h4>
+                  <p>El requisito es REQ-FAC-012; el escenario de calidad relacionado es ESC-02, en el que el OSE no responde durante cuatro horas.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Declare el <em>driver</em></strong></h4>
+                  <p>El <em>driver</em> es recuperar la transmisión sin perder comprobantes ni bloquear la venta.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Compare las alternativas</strong></h4>
+                  <p>El driver es recuperar la transmisión sin perder comprobantes ni bloquear la venta. Se descarta el reintento inmediato dentro del caso de uso porque mantiene la operación ligada a la disponibilidad del tercero.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Registre la decisión</strong></h4>
+                  <p>Se propone persistir el comprobante y la orden de envío de forma consistente, transmitir mediante un proceso separado y usar reintentos idempotentes. El costo incluye monitoreo, conciliación y un estado pendiente visible.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Declare los costos</strong></h4>
+                  <p>El costo incluye monitoreo, conciliación y un estado pendiente visible.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Defina la verificación</strong></h4>
+                  <p>La prueba simula una indisponibilidad limitada, fallos entre registro y publicación y mensajes duplicados; verifica que no se pierdan órdenes y que se transmita a tiempo cuando el proveedor se recupera dentro de la ventana definida. Si la indisponibilidad supera el margen del plazo, se activa la contingencia validada por el negocio y el responsable normativo.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ova-tabs__pie">
+            <span class="ova-tabs__cuenta" aria-live="polite"></span>
+            <div class="ova-tabs__flechas">
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="-1" aria-label="Paso anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="1" aria-label="Paso siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> El registro vincula la decisión con un requisito identificable; compara alternativas reales; declara al menos una consecuencia desfavorable y un costo operativo; mantiene trazabilidad hacia la verificación y permite reconstruir por qué se tomó la decisión.</p>
+
+      <section class="ua-seccion" id="tema3-2" data-reveal>
+        <h2 class="ua-seccion__titulo">3.2 Requisitos no funcionales y calidad arquitectónica</h2>
+      </section>
+
+      <p data-reveal>Un <strong>requisito no funcional</strong> expresa una condición sobre <em>cómo</em> el sistema debe comportarse o sobre las propiedades que debe exhibir, a diferencia del requisito funcional, que expresa <em>qué</em> debe hacer. La denominación es tan habitual como imprecisa, y conviene que usted maneje la terminología técnica que la sustituye en la práctica arquitectónica: se habla de <strong>requisitos de atributo de calidad</strong>, porque cada uno se refiere a una característica de calidad del producto y porque esa referencia permite medirlos.</p>
+
+      <!-- Bloque con Cifra destacada - clara (catálogo): «Cifra:», «Qué mide:», «Etiqueta:» y «Texto:» son etiquetas del
+           campo y no se muestran. -->
+      <div class="ova-indicador ova-indicador--claro" data-reveal>
+        <div class="ova-indicador__cifra">
+          <p class="ova-indicador__num ova-indicador__num--grande"><span data-ova-contar>9</span></p>
+          <p class="ova-indicador__mide">características del modelo de calidad de producto de la norma ISO/IEC 25010:2023</p>
+        </div>
+        <div class="ova-indicador__cuerpo">
+          <p class="ova-indicador__etiqueta">Modelo de calidad vigente</p>
+          <p>La segunda edición de ISO/IEC 25010 se publicó en noviembre de 2023 y reemplazó técnicamente a la versión de 2011; mucha documentación en circulación ―incluidos materiales universitarios― sigue citando el modelo anterior. La seguridad física o <em>safety</em> se incorporó como característica de primer nivel, la usabilidad pasó a denominarse capacidad de interacción y la portabilidad, flexibilidad. El modelo de calidad en uso se trasladó a ISO/IEC 25019:2023. Entre las subcaracterísticas incorporadas figuran <strong>la escalabilidad, dentro de flexibilidad, y la resistencia, dentro de seguridad</strong>.</p>
+          <p class="ova-indicador__fuente"><strong>Fuente:</strong> International Organization for Standardization e International Electrotechnical Commission (2023a, 2023b).</p>
+        </div>
+      </div>
+
+      <p data-reveal>Esa revisión tiene efecto directo sobre su trabajo: para comprometer la capacidad del sistema de absorber el crecimiento de la temporada alta usted dispone ahora de un término normalizado ―escalabilidad― con ubicación precisa en el modelo. El valor de usar un modelo de calidad no es taxonómico sino operativo: evita que cada interesado llame de forma distinta a la misma propiedad y permite revisar el conjunto de atributos comprometidos en busca de vacíos.</p>
+      <p data-reveal><strong>Importante.</strong> Un atributo de calidad enunciado como adjetivo no es un requisito. «El sistema debe ser escalable», «debe ser seguro», «debe ser mantenible» son intenciones, no compromisos: no pueden probarse, no pueden estimarse y no pueden usarse para decidir entre alternativas. La regla técnica es simple y no admite excepción: <strong>todo atributo de calidad debe expresarse con una medida de respuesta y una condición de operación</strong>. Sin esas dos piezas, la discusión sobre si la arquitectura es adecuada se resolverá por jerarquía y no por evidencia, que es exactamente lo que un arquitecto debe evitar.</p>
+      <p data-reveal>La forma canónica para lograrlo es el <strong>escenario de atributo de calidad</strong>, propuesto por Bass, Clements y Kazman (2021) y compuesto por seis partes.</p>
+
+      <!-- Tarjetas con icono - centrado (catálogo), la misma pieza de 3.1. Iconos de las notas del Word: persona, rayo,
+           chip, nube con reloj, flecha de respuesta, cronómetro. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Las seis partes de un escenario de atributo de calidad</strong></h3>
+      <div class="ova-tarjetas ova-tarjetas--centradas" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__avatar"><iconify-icon icon="mdi:account-outline"></iconify-icon></div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Fuente del estímulo</strong></h4>
+            <p>Quién o qué origina el evento.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__avatar"><iconify-icon icon="mdi:flash-outline"></iconify-icon></div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Estímulo</strong></h4>
+            <p>La condición que llega al sistema.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__avatar"><iconify-icon icon="mdi:chip"></iconify-icon></div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Artefacto</strong></h4>
+            <p>La parte del sistema afectada.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__avatar"><iconify-icon icon="mdi:weather-cloudy-clock"></iconify-icon></div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Entorno</strong></h4>
+            <p>Las condiciones bajo las cuales ocurre, que rara vez son las normales.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__avatar"><iconify-icon icon="mdi:reply-outline"></iconify-icon></div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Respuesta</strong></h4>
+            <p>Lo que debe hacer el sistema.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__avatar"><iconify-icon icon="mdi:timer-outline"></iconify-icon></div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Medida de respuesta</strong></h4>
+            <p>La cuantificación de esa respuesta, de modo que pueda comprobarse.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Compare el efecto de esta estructura sobre un requisito del caso.</p>
+
+      <!-- Lista numerada básica (catálogo); el número lo pone la pieza -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li><strong>Enunciado informal:</strong> «El sistema debe seguir funcionando aunque falle la SUNAT».</li>
+        <li><strong>Enunciado como escenario:</strong> «Cuando el servicio del Operador de Servicios Electrónicos deja de responder (estímulo) durante el horario de mayor venta de la temporada alta (entorno), el módulo de facturación (artefacto) debe permitir que la venta se confirme, encolar el comprobante pendiente y reintentar su envío automáticamente (respuesta), de modo que el 100 % de los comprobantes encolados sea transmitido dentro del plazo regulado y que ninguna venta sea rechazada por esta causa (medida de respuesta)».</li>
+      </ol>
+
+      <p data-reveal>El segundo enunciado puede probarse, puede estimarse y determina una decisión estructural concreta ―la de la fila ADR-004 de la Tabla 7―. El primero no.</p>
+      <!-- La cadena en negrilla está dentro de un control de contenido del Word (w:sdt): va literal -->
+      <p data-reveal>Antes de convertir un atributo en <em>driver</em> arquitectónico, recorra la cadena completa: <strong>atributo de calidad → escenario → medida de respuesta → umbral o valor comprometido → condición de operación → método de verificación</strong>.</p>
+      <p data-reveal>A continuación, se presenta el conjunto de escenarios críticos del caso, que es el tipo de artefacto que usted deberá producir.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 8, con Nota y Fuente del DI. Tres celdas de «Medida de respuesta» (ESC-01,
+           ESC-03 y ESC-05) están dentro de controles de contenido del Word (w:sdt): van literales. -->
+      <figure class="ova-apa-tabla ova-apa-tabla--codigos" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 8</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Escenarios de atributo de calidad del caso Andes Travel Perú S.A.C.</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong>ID</strong></th><th><strong>Característica ISO/IEC 25010:2023</strong></th><th><strong>Estímulo y entorno</strong></th><th><strong>Respuesta esperada</strong></th><th><strong>Medida de respuesta</strong></th></tr></thead>
+          <tbody>
+          <tr><td>ESC-01</td><td>Eficiencia de desempeño (comportamiento temporal)</td><td>Consulta de disponibilidad de <em>tours</em> en el pico de venta de temporada alta</td><td>El sistema devuelve la disponibilidad vigente</td><td>Tiempo de respuesta ≤ 1,5 s en el percentil 95, bajo la carga máxima histórica incrementada en 50 %</td></tr>
+          <tr><td>ESC-02</td><td>Fiabilidad (recuperabilidad)</td><td>El Operador de Servicios Electrónicos no responde durante 4 horas</td><td>La venta se confirma, el comprobante se encola y se reintenta</td><td>100 % de comprobantes transmitidos dentro del plazo regulado; 0 ventas rechazadas por esta causa</td></tr>
+          <tr><td>ESC-03</td><td>Mantenibilidad (modificabilidad)</td><td>Gerencia Comercial solicita un canal de venta nuevo con reglas de tarifa propias</td><td>Se incorpora la nueva regla sin modificar los casos de uso existentes</td><td>Esfuerzo ≤ 3 días-persona; 0 archivos existentes modificados fuera del punto de configuración</td></tr>
+          <tr><td>ESC-04</td><td>Seguridad (confidencialidad y trazabilidad)</td><td>Un usuario interno consulta datos de pasajeros fuera de su ámbito de funciones</td><td>El acceso es denegado o registrado según la política aplicable</td><td>100 % de accesos a datos personales registrados con identidad, propósito y marca temporal</td></tr>
+          <tr><td>ESC-05</td><td>Flexibilidad (escalabilidad)</td><td>La demanda del canal web se duplica respecto del pico del año anterior</td><td>El componente de consulta absorbe la carga adicional</td><td>Escalado sin modificar código; degradación de tiempo de respuesta ≤ 20 %</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Los valores numéricos deben acordarse con el negocio y sustentarse en datos operativos históricos; los que aquí figuran corresponden al caso simulado y no deben trasladarse a otro contexto sin recalcularlos.</p>
+        <p class="ova-apa-tabla__nota"><strong>Fuente:</strong> elaboración propia a partir de Bass et al. (2021) e ISO/IEC (2023a).</p>
+      </figure>
+
+      <p data-reveal>Los escenarios, por sí solos, no producen diseño. Lo que traduce un escenario en estructura son las <strong>tácticas arquitectónicas</strong>: decisiones de diseño que influyen sobre la respuesta de un atributo (Bass et al., 2021).</p>
+
+      <!-- Acordeón (catálogo), la misma pieza de 3.1. Llamado literal del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tácticas arquitectónicas por atributo de calidad</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Despliegue cada sección para conocer su contenido.</p>
+      <div class="ova-acordeon" data-reveal>
+        <div class="ova-acordeon__item is-open">
+          <button class="ova-acordeon__head"><span><strong>Disponibilidad</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Detectar fallos, recuperarse de ellos (redundancia, reintento, degradación elegante) y prevenirlos.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Eficiencia de desempeño</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Controlar la demanda de recursos y administrar los recursos (replicar, almacenar en caché, incrementar capacidad).</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Mantenibilidad</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Reducir el tamaño de los módulos, aumentar la cohesión, reducir el acoplamiento y diferir el enlace.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Seguridad</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Detectar ataques; resistirlos mediante autenticación, autorización y cifrado; reaccionar y recuperarse.</p></div></div>
+        </div>
+      </div>
+
+      <p data-reveal>Note cómo encaja todo el andamiaje construido en la unidad: la táctica «almacenar en caché» del escenario ESC-01 se materializa como un adaptador de salida detrás de un puerto del dominio; la táctica «diferir el enlace» del escenario ESC-03 se materializa como el patrón <em>Strategy</em> con inyección de dependencias; la táctica «reintento» del escenario ESC-02 se materializa en un adaptador decorado. El repertorio táctico no compite con los patrones: los patrones son la forma en que las tácticas se implementan.</p>
+      <p data-reveal>Corresponde ahora abordar un componente que en el contexto peruano resulta determinante y que los equipos suelen tratar como asunto externo al diseño: las <strong>restricciones normativas como requisitos de calidad</strong>. No son opcionales ni negociables, y varias de ellas imponen estructura.</p>
+
+      <!-- Pódcast · portada por defecto (catálogo). Título, conductor y llamado literales del Word del 2026-11-28
+           (el título pasó a «Normas que se convierten en requisitos de arquitectura»). Audio: el .mp3 que vincula el
+           Word, recibido el 2026-11-28 (`insumos/multimedia/01_pod_arquitecturaeingenieriadesoftware.mp3`, 1 min 37 s),
+           con Plyr de assets/vendor. «Transcripción:» del Word: siete párrafos literales en el desplegable de la
+           pieza, con el rótulo base del catálogo (pedido del arquitecto, 2026-11-28). -->
+      <section class="ova-episodio" data-reveal>
+        <div class="ova-episodio__cabecera">
+          <div class="ova-episodio__portada"><iconify-icon icon="mdi:microphone-outline" aria-hidden="true"></iconify-icon></div>
+          <div><span class="ova-episodio__eyebrow">Pódcast</span><h3 class="ova-episodio__titulo">Normas que se convierten en requisitos de arquitectura</h3><p class="ova-episodio__conductor">Con Universidad Andina del Cusco</p></div>
+        </div>
+        <p class="ova-llamado"><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el audio.</p>
+        <audio data-ova-plyr preload="metadata"><source src="assets/audio/01_pod_arquitecturaeingenieriadesoftware.mp3" type="audio/mpeg"></audio>
+        <details class="ova-episodio__transcripcion"><summary>Leer transcripción del pódcast</summary><div class="ova-episodio__texto">
+          <p>Cuando se diseña un sistema en el Perú, no todos los requisitos vienen del cliente. Algunos los impone la ley, y no son negociables.</p>
+          <p>Bienvenido al Pódcast de Posgrados de la Universidad Andina Virtual. Usted va a conocer tres familias de normas. Son la facturación electrónica, la protección de datos personales y la regulación de la inteligencia artificial.</p>
+          <p>Empecemos por la facturación electrónica. El sistema de emisión electrónica exige que el comprobante se genere con firma digital. La factura y sus notas deben enviarse el mismo día de la emisión o, a más tardar, al día siguiente. ¿Cada uno de esos plazos es un tiempo de respuesta impuesto desde afuera? La segunda familia es la protección de datos personales.</p>
+          <p>El nuevo Reglamento trae obligaciones que se traducen directamente en atributos de calidad. Notificar incidentes de seguridad en plazos breves exige que el sistema pueda detectarlos y registrarlos. La tercera familia solo aplica si el sistema usa inteligencia artificial.</p>
+          <p>El Reglamento establece principios de transparencia algorítmica, supervisión humana y no discriminación. También clasifica los sistemas por nivel de riesgo y fija un cronograma gradual por sectores.</p>
+          <p>La arquitectura tiene que cumplir esos plazos incluso cuando falle un servicio de terceros. Su reto: identifique cuál de estas tres familias de normas aplica a un sistema que usted conoce.</p>
+          <p>Esto fue el Pódcast de Posgrados de la Universidad Andina Virtual. Gracias por escucharnos.</p>
+        </div></details>
+      </section>
+
+      <!-- ERRORES-ORIGEN P2 (Pregunta, no bloquea): los dos párrafos van literales como cuerpo, donde los pone el Word.
+           Si el autor responde que son el final de la transcripción, pasan al pódcast. -->
+      <p data-reveal>Pensemos en Andes Travel: si incorporara un motor de recomendaciones o de precios dinámicos, estas reglas se volverían requisitos con consecuencias concretas. Habría que registrar las decisiones del modelo, poder explicarlas y dejar un punto en el flujo donde una persona pueda intervenir.</p>
+      <p data-reveal>¿Qué tienen en común estas tres familias? Que el cumplimiento normativo se audita, y una auditoría pide evidencia, no buenas intenciones. Un equipo que puede mostrar la cadena completa, del artículo de la norma al requisito, de ahí a la decisión registrada, al componente y a la prueba, responde en minutos. Uno que no la tiene pasa semanas reconstruyéndola. Esa es la diferencia que marca la trazabilidad.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo), variante «Para tener en cuenta». Su cierre repite el párrafo de
+           arriba: va literal (nota al autor). -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Al incorporar restricciones normativas, tenga en cuenta que deben tratarse como requisitos de primera clase y no como una lista de cumplimiento anexa al final del documento. Esto significa asignarles identificador, fuente con versión y fecha de vigencia, método de verificación y enlace hacia el elemento de diseño que las satisface, exactamente igual que a cualquier otro requisito. La razón es práctica: el cumplimiento normativo se audita, y una auditoría pregunta por evidencia, no por intenciones. Un equipo que puede mostrar la cadena “artículo de la norma → requisito → decisión registrada → componente → prueba” responde en minutos; uno que no la tiene reconstruye durante semanas.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>La verificación de los atributos de calidad merece tratamiento específico, porque es donde la mayoría de los proyectos falla silenciosamente. Cada escenario debe tener un método de comprobación ejecutado de forma periódica y no una sola vez antes de la puesta en producción: pruebas de carga con perfiles derivados de datos reales para el desempeño; pruebas de contingencia con simulación de indisponibilidad del servicio externo para la recuperabilidad; medición del esfuerzo real de los cambios y reglas automatizadas de dependencias para la modificabilidad; inspección de controles y revisión de registros para la seguridad.</p>
+      <p data-reveal>Conviene precisar cómo se construye una verificación creíble. Tómese como ejemplo el escenario ESC-01. Probarlo requiere un <strong>perfil de carga</strong> derivado de datos reales: distribución horaria de las consultas en el pico del año anterior, proporción entre consultas y confirmaciones, tamaño típico de la respuesta y comportamiento de los usuarios ante la lentitud, que suele consistir en reintentar y, por tanto, amplificar la carga. Con ese perfil se ejecuta la prueba contra un ambiente equivalente al productivo y se reporta la distribución completa de tiempos, no el promedio.</p>
+
+      <!-- Tarjeta con cifra destacada - oscura (catálogo). Sin retícula ni nota: el Word no las pide. -->
+      <div class="ova-cifra ova-cifra--oscura" data-reveal>
+        <p class="ova-cifra__num"><span data-ova-contar>900</span> <small>ms</small></p>
+        <p class="ova-cifra__texto">de promedio pueden convivir con un percentil 95 de <strong>cuatro segundos</strong>: reportar promedios es la forma más común de ocultar un problema de desempeño.</p>
+      </div>
+
+      <p data-reveal>Son precisamente esos usuarios lentos los que abandonan la compra; la medida de respuesta del escenario exige percentil justamente por eso.</p>
+      <p data-reveal>Un segundo punto operativo se refiere a la frecuencia. Los atributos de calidad se degradan de manera silenciosa: el sistema no deja de cumplir el tiempo de respuesta de un día para otro, sino que lo va perdiendo a medida que crecen los datos y se acumulan cambios. Por ello, la comprobación debe ser periódica, automatizada y comparada contra el valor comprometido en el escenario. Cuando esa comparación se incorpora a la integración continua y falla la construcción si el umbral se supera, el atributo deja de ser una aspiración documental y se convierte en una restricción ejecutable. Ese mecanismo es el que la unidad 3 desarrollará bajo el nombre de funciones de aptitud, y su insumo indispensable es el escenario con medida de respuesta que usted está aprendiendo a escribir aquí.</p>
+      <p data-reveal><strong>Error frecuente.</strong> La medida sin condición de operación: enunciar «tiempo de respuesta menor a 2 segundos» sin declarar bajo qué carga, en qué percentil y sobre qué operación.</p>
+
+      <!-- Pestañas (catálogo), las mismas de 3.1 (mismos iconos). Llamado literal del Word. EDITORIAL · los iconos son
+           decorativos. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Error frecuente: la medida sin condición de operación</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--pildoras" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><iconify-icon icon="mdi:help-circle-outline"></iconify-icon> <strong>Por qué ocurre</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:alert-outline"></iconify-icon> <strong>Consecuencias</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:magnify"></iconify-icon> <strong>Cómo se detecta</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:wrench-outline"></iconify-icon> <strong>Cómo se corrige</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><p>La cifra suena precisa y nadie advierte lo que falta.</p></div>
+          <div class="ova-tabs__panel"><p>Aparecen en la aceptación: el proveedor demuestra el cumplimiento con un usuario y el cliente reclama con quinientos, y ambos tienen razón porque el requisito nunca lo especificó.</p></div>
+          <div class="ova-tabs__panel"><p>Pregunte por las tres piezas que siempre acompañan a una medida: carga concurrente o población de usuarios, distribución estadística ―promedio o percentil― y operación específica.</p></div>
+          <div class="ova-tabs__panel"><p>Reescriba la medida en la forma del escenario de seis partes; si el negocio no puede fijar el valor, registre el vacío como riesgo abierto y propóngalo a partir de datos operativos históricos.</p></div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> La especificación de calidad arquitectónica cumple el estándar esperado cuando se verifican estos seis criterios.</p>
+
+      <!-- Lista de viñetas con cuadro (catálogo), la misma de 3.1 -->
+      <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+        <li>Cada atributo comprometido está expresado como escenario de seis partes, con medida de respuesta y condición de operación.</li>
+        <li>Cada escenario está clasificado según ISO/IEC 25010:2023, para evitar duplicados y detectar vacíos.</li>
+        <li>Cada escenario crítico tiene una táctica o patrón asociado y una decisión registrada.</li>
+        <li>Cada escenario tiene un método de verificación definido y repetible.</li>
+        <li>Las restricciones normativas figuran como requisitos identificados, con norma, artículo y fecha de vigencia.</li>
+        <li>Cada característica que el negocio declaró crítica tiene al menos un escenario.</li>
+      </ul>
+
+      <p data-reveal>Si un escenario no tiene método de verificación, el atributo no está especificado sino declarado.</p>
+      <p data-reveal><strong>Ejercicio desarrollado.</strong> Este ejercicio transforma una intención como «el sistema debe ser confiable» en una especificación que pueda orientar una decisión arquitectónica y posteriormente ser comprobada. Usted practicará la construcción completa del escenario, desde el estímulo hasta el umbral y el método de verificación.</p>
+
+      <!-- Slider de pasos (catálogo), el mismo de 3.1. «Paso N:» no se muestra. Sin «Imagen sugerida»: el texto ocupa todo
+           el ancho. Llamado literal del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Convierta un atributo de calidad en un escenario verificable</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada botón numerado para conocer su información.</p>
+      <div class="ova-tabs ova-tabs--pasos" data-reveal>
+        <p class="ova-tabs__situacion"><strong>Situación:</strong> Durante temporada alta, el Operador de Servicios Electrónicos puede dejar de responder temporalmente. El negocio necesita que la emisión electrónica no se pierda y que la operación pueda recuperar los comprobantes pendientes sin intervención manual inmediata.</p>
+        <div class="ova-tabs__marco">
+          <div class="ova-tabs__nav">
+            <button class="ova-tabs__btn is-active"><span class="ova-tabs__num">1</span><span>Seleccione el atributo</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">2</span><span>Defina las seis partes</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">3</span><span>Fije umbral y condición</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">4</span><span>Relacione táctica y decisión</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">5</span><span>Defina la verificación</span></button>
+          </div>
+          <div class="ova-tabs__panels">
+            <div class="ova-tabs__panel is-active">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Seleccione el atributo</strong></h4>
+                  <p>El atributo comprometido es la fiabilidad, en su subcaracterística de recuperabilidad, como en ESC-02.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Defina las seis partes</strong></h4>
+                  <p>Fuente del estímulo: servicio externo OSE. Estímulo: ausencia de respuesta durante cuatro horas. Artefacto: subsistema de emisión. Entorno: horario de venta, con cola y almacenamiento propios disponibles. Respuesta: conservar comprobantes pendientes y recuperar el envío al restablecerse el servicio, sin bloquear la venta por esta causa.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Fije umbral y condición</strong></h4>
+                  <p>Medida: cero comprobantes perdidos y cero ventas rechazadas por indisponibilidad del OSE; el 100 % de pendientes se transmite dentro del plazo aplicable si la recuperación deja tiempo suficiente para procesarlos. Los valores son supuestos didácticos de esta simulación.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Relacione táctica y decisión</strong></h4>
+                  <p>La táctica de recuperación es el reintento con espera creciente y cola de pendientes, registrada como ADR-004 en la Tabla 7.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Defina la verificación</strong></h4>
+                  <p>Simule el fallo y la recuperación, controle pendientes y duplicados y compare fecha de emisión, límite aplicable y constancia de recepción. Si el margen es insuficiente, documente la contingencia y no declare cumplimiento garantizado.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ova-tabs__pie">
+            <span class="ova-tabs__cuenta" aria-live="polite"></span>
+            <div class="ova-tabs__flechas">
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="-1" aria-label="Paso anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="1" aria-label="Paso siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> El escenario contiene las seis partes requeridas, incluye una medida y un umbral cuantificables, declara la condición de operación y el método de verificación; además, puede utilizarse para comparar alternativas arquitectónicas y no se limita a un adjetivo de calidad.</p>
+      <p data-reveal>El siguiente recurso trata cómo demostrar que una arquitectura responde a requisitos no funcionales y aborda seguridad, confiabilidad, rendimiento, costo y excelencia operacional mediante medidas y decisiones explícitas. Se conecta directamente con la cadena de especificación verificable trabajada en este subtema.</p>
+
+      <!-- Video (catálogo), enlace del Word. Llamado literal del Word; el título del iframe sale de la leyenda. Sin «Video N.»:
+           el Word no lo numera. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://www.youtube.com/embed/ubpB4VQrBeE" title="Demonstrating your architecture" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> Faerman, J. (2018, 1 de junio). <em>Demonstrating your architecture</em> [video]. YouTube.
+        </figcaption>
+      </figure>
+
+      <p data-reveal><strong>Alternativa textual en español.</strong> Un compromiso de calidad necesita una operación, un estímulo, condiciones de operación y una medida comprobable. Para la consulta de disponibilidad de Andes Travel, ESC-01 fija 1,5 segundos o menos en el percentil 95 con el pico histórico incrementado en 50 %. Antes de probarlo se concreta ese pico y el perfil de consultas. La prueba registra tiempos y compara su percentil con el umbral; una impresión de rapidez no demuestra cumplimiento.</p>
+      <p data-reveal><strong>Para reflexionar.</strong> Si Andes Travel declara que debe soportar la temporada alta, ¿qué medida de respuesta y qué condición de operación tendría que definir antes de considerar verificable ese compromiso? Responda con una medida, su condición y el método de comprobación.</p>
+      <p data-reveal>Un atributo de calidad adquiere valor arquitectónico cuando puede medirse bajo condiciones declaradas. La arquitectura se vuelve defendible cuando cada compromiso puede relacionarse con una decisión y con un mecanismo concreto de verificación.</p>
+
+      <!-- Bloque destacado - fondo oscuro (catálogo), con su primer párrafo; el que sigue va fuera, como gov-u01-dcc.
+           EDITORIAL · el icono es decorativo (el Word no trae nota de icono). -->
+      <div class="ova-destacados ova-destacados--oscuro ova-destacados--marca" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:swap-horizontal-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Transfiera lo aprendido</strong></h4>
+            <p>Suponga que su organización es una cooperativa de ahorro y crédito del sur andino que debe modernizar su sistema de colocaciones. Cambian el dominio, el regulador, los usuarios y los atributos críticos: la integridad transaccional y la auditabilidad dominan sobre la elasticidad estacional.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>No cambia el método: identificar interesados y restricciones, elicitar con técnicas adecuadas al tipo de conocimiento, redactar requisitos bien formados, trazarlos, distinguir cuáles son arquitectónicamente significativos, expresarlos como escenarios medibles, seleccionar tácticas y patrones, aplicar la regla de dependencia y registrar cada decisión con sus alternativas y consecuencias. Ese método es, exactamente, lo que esta unidad le ha entregado; y es el mismo que sostendrá el trabajo de dominio que iniciará en la unidad 2.</p>
+
+      <!-- Ordenar (catálogo). Llamado literal del Word. Los pasos van sin el «N.» del Word: la pieza los baraja y numera;
+           data-ova-order es su lugar en el Word. El paso 2 dice «ambiente» y las tarjetas «Entorno»: literal (nota al autor). -->
+      <h3 class="ova-rotulo" data-reveal><strong>La cadena de especificación verificable</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Ordene los elementos y después seleccione «Verificar orden».</p>
+      <ul class="ova-orden" data-reveal>
+        <li class="ova-orden__item" data-ova-order="3"><span class="ova-orden__num">1</span> Establezca un umbral cuantificado y una condición de operación.</li>
+        <li class="ova-orden__item" data-ova-order="1"><span class="ova-orden__num">2</span> Seleccione el atributo de calidad comprometido.</li>
+        <li class="ova-orden__item" data-ova-order="5"><span class="ova-orden__num">3</span> Defina el método de verificación y la evidencia que deberá producir.</li>
+        <li class="ova-orden__item" data-ova-order="2"><span class="ova-orden__num">4</span> Defina fuente del estímulo, estímulo, artefacto, ambiente, respuesta y medida de respuesta.</li>
+        <li class="ova-orden__item" data-ova-order="4"><span class="ova-orden__num">5</span> Relacione el escenario con una táctica o decisión arquitectónica.</li>
+      </ul>
+      <button class="ova-btn ova-btn--primary" data-ova-orden-check><iconify-icon icon="mdi:check-bold"></iconify-icon> Verificar orden</button>
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/gov-u01-irp · tema 3), como gov-u01-dcc y gov-u02-sub, hasta KIT-022. No
+     toca el motor ni la piel. Plan aprobado por el arquitecto (2026-11-25).
+     1. Las figuras del diseñador se deslizan en celular a 860 px y llevan el indicio de desplazamiento del catálogo
+        (por eso su caja lleva además .ova-ampliada__lienzo). En escritorio no cambian. */
+  .ova-figura--desliza { position: relative; }
+  .ova-figura--desliza .ova-figura__hero img { width: 100%; max-width: 100%; }
+  .ova-figura--desliza .ova-indicio { --ova-indicio-fondo-pieza: var(--bg-app); }
+  @media (max-width: 720px) {
+    .ova-figura--desliza .ova-figura__hero { overflow-x: auto; }
+    .ova-figura--desliza .ova-figura__hero img { width: 860px; min-width: 860px; max-width: none; height: auto; }
+  }
+  /* 2. Subtítulos de figura a 40 px arriba y 12 abajo. */
+  h4.ova-subtitulo.ova-subtitulo--3 { margin: 40px 0 12px !important; }
+  /* 3. Nota y Fuente de las tablas sin cursiva (pedido del cliente, 2026-11-23; KIT-022 #9). */
+  .ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+  /* 4. Pestañas apiladas en celular, como gov-u02-sub. */
+  @media (max-width: 720px) {
+    .ova-tabs--pildoras .ova-tabs__nav { flex-direction: column; flex-wrap: nowrap; overflow: visible; align-items: stretch; }
+    .ova-tabs--pildoras .ova-tabs__btn { width: 100%; white-space: normal; text-align: left; justify-content: flex-start; }
+  }
+  /* Revisión del diagramador (aprobada por el arquitecto, 2026-11-26) · tablas con códigos en la primera columna:
+     cada celda se lee desde arriba y los identificadores («REQ-FAC-012») no se parten. */
+  .ova-apa-tabla--codigos td { vertical-align: top; }
+  .ova-apa-tabla--codigos th, .ova-apa-tabla--codigos td { padding: 14px; }
+  .ova-apa-tabla--codigos td:first-child { white-space: nowrap; }
+  /* Revisión del diagramador (aprobada por el arquitecto, 2026-11-26), como gov-u01-dcc tema3:
+     · indicador «9»: 40 px de aire (Andina §4), cuerpo a 16 px, etiqueta en el acento (el celeste daba 3,15:1) y el
+       número en su tamaño grande del catálogo (DISEÑO);
+     · cifra «900 ms»: 40 px de aire y la unidad separada del número;
+     · tarjetas de drivers: las dos filas con la misma altura. */
+  .ova-indicador { margin: 40px 0; }
+  .ova-indicador--claro .ova-indicador__etiqueta { color: var(--c-acento); }
+  .ova-indicador__cuerpo { font-size: 1rem; }
+  .ova-cifra { margin: 40px 0; }
+  .ova-cifra__num small { margin-left: .25em; }
+  .ova-tarjetas--parejas { grid-auto-rows: 1fr; }
+  /* Lupa de las ilustraciones colgada de la esquina en el celular, igual que en tema1, tema2 e introduccion (arquitecto, 2026-11-27 y 2026-11-28). Candidata a la piel de Andina por REQ. */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
+</style>

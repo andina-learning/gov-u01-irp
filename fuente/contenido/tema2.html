@@ -1,0 +1,777 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Eyebrow: el numeral del tema; título: el del DI (P405), con el numeral en el eyebrow
+             (INSTITUCION §2). Sin lead: este DI no trae propósito del tema (arquitecto, 2026-11-25). -->
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Patrones de diseño</h1>
+      </header>
+
+      <!-- P406 literal: remite al diagnóstico del jefe de desarrollo de Andes Travel, que la introducción no presenta
+           (ERRORES-ORIGEN-2026-11-25 F1, Corregir, no bloquea). -->
+      <p data-reveal>Usted ya tiene requisitos bien formados y trazables. Ahora necesita un vocabulario para estructurar la solución. Retome el diagnóstico del jefe de desarrollo de Andes Travel: las reglas de cálculo del IGV y de las comisiones están escritas en catorce lugares distintos.</p>
+
+      <!-- Banner · fondo claro (catálogo): la negrilla es la parte que se enciende. -->
+      <div class="ova-banner ova-banner--claro" data-reveal>
+        <p class="ova-banner__frase">Ese síntoma no se resuelve con más disciplina ni con más documentación; se resuelve <strong>cambiando dónde viven las responsabilidades y hacia dónde apuntan las dependencias</strong>.</p>
+      </div>
+
+      <p data-reveal>Los patrones de diseño y los principios SOLID son las herramientas conceptuales para hacerlo, y las arquitecturas <em>Clean</em> y Hexagonal son la forma de aplicarlos a escala de sistema completo.</p>
+
+      <section class="ua-seccion" id="tema2-1" data-reveal>
+        <h2 class="ua-seccion__titulo">2.1 Patrones GoF y principios SOLID</h2>
+      </section>
+
+      <p data-reveal>Un <strong>patrón de diseño</strong> es una solución probada y reutilizable a un problema recurrente dentro de un contexto determinado, descrita de manera que puedan entenderse sus fuerzas en tensión y sus consecuencias. La definición canónica proviene del catálogo publicado por Gamma, Helm, Johnson y Vlissides (1995), conocido como <em>Gang of Four</em> o GoF; se trata de una fuente fundacional cuya antigüedad se justifica porque estableció el vocabulario que la industria sigue usando y porque ninguna obra posterior lo ha sustituido como referencia de catálogo. Lo importante es leerlo con criterio actualizado: varios patrones responden a limitaciones de los lenguajes orientados a objetos de los años noventa y hoy se expresan de otro modo.</p>
+      <p data-reveal>Preste atención a la estructura de la descripción de un patrón, porque ahí reside su valor profesional: <strong>contexto, problema, fuerzas, solución y consecuencias</strong>. Un profesional con formación de maestría no debería memorizar diagramas de clases; debería poder enunciar, para cualquier patrón que proponga, qué problema resuelve, qué tensión equilibra y qué costo impone. Si al proponer un patrón usted no puede nombrar su consecuencia negativa, no lo está usando como patrón sino como muletilla.</p>
+
+      <!-- Foto decorativa (catálogo) · 03_img del diseñador, sin pie (el Word no trae «Pie:»). DISEÑO: la foto ya viene
+           enmarcada por el diseñador: va tal como llegó, con la variante --tal-cual de esta pantalla (ova:extras, al
+           final), como en gov-u01-dcc (aprobado por el arquitecto, 2026-11-22). Texto alternativo oficial. -->
+      <figure class="ova-foto-ancha ova-foto-ancha--tal-cual" data-reveal>
+        <img src="assets/img/curso/03_img_arquitecturaeingenieriadesoftware.webp"
+             alt="Profesional analizando código de programación en la pantalla de una computadora." />
+      </figure>
+
+      <p data-reveal>El catálogo clásico agrupa veintitrés patrones en tres familias. Los <strong>creacionales</strong> se ocupan de cómo se instancian los objetos y de desacoplar al cliente de la clase concreta (<em>Factory Method</em>, <em>Abstract Factory</em>, <em>Builder</em>, <em>Prototype</em>, <em>Singleton</em>). Los <strong>estructurales</strong>, de cómo se componen objetos y clases para formar estructuras mayores (<em>Adapter</em>, <em>Decorator</em>, <em>Facade</em>, <em>Composite</em>, <em>Proxy</em>, <em>Bridge</em>, <em>Flyweight</em>). Los de comportamiento, de la asignación de responsabilidades y de los protocolos de colaboración (<em>Strategy</em>, <em>Observer</em>, <em>Command</em>, <em>Template Method</em>, <em>State</em>, <em>Chain of Responsibility</em>, entre otros). En sistemas empresariales conviene conocer además patrones de otra tradición, como <em>Repository</em> o <em>Unit of Work</em>, que aparecerán al trabajar las arquitecturas limpias.</p>
+
+      <!-- Bloque destacado - fondo oscuro (catálogo; el Word lo escribe con raya larga). EDITORIAL · el icono. -->
+      <div class="ova-destacados ova-destacados--oscuro ova-destacados--marca" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Importante</strong></h4>
+            <p>El objetivo de este apartado no es memorizar los 23 patrones GoF. La evidencia esperada en el nivel de maestría es que usted pueda reconocer el problema, explicar la variación o tensión que motiva la solución, justificar por qué el patrón resulta pertinente y declarar sus consecuencias. El catálogo funciona como vocabulario de consulta; la competencia está en decidir cuándo usarlo y cuándo no.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>A continuación, se examina cómo se traducen estos patrones en decisiones concretas del caso.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 4. Nota y Fuente sin cursiva (ova:extras). -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 4</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Patrones aplicables al caso Andes Travel Perú S.A.C., problema que resuelven y consecuencia que imponen</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong>Patrón</strong></th><th><strong>Problema del caso</strong></th><th><strong>Cómo se aplica</strong></th><th><strong>Consecuencia que debe aceptarse</strong></th></tr></thead>
+          <tbody>
+            <tr><td><em>Strategy</em></td><td>Las reglas de tarifa y comisión varían por canal (<em>counter</em>, web, agencia aliada) y cambian con frecuencia</td><td>Un puerto CalculadoraDeTarifa con una implementación por canal, seleccionada en tiempo de ejecución</td><td>Aumenta el número de clases y exige un mecanismo de selección explícito y probado</td></tr>
+            <tr><td><em>Adapter</em></td><td>El contrato del OSE y el formato UBL 2.1 no deben contaminar el modelo de dominio</td><td>Un adaptador traduce el objeto de dominio Comprobante al XML exigido y viceversa</td><td>Requiere mantener el mapeo sincronizado ante cambios del esquema externo</td></tr>
+            <tr><td><em>Factory Method</em></td><td>La creación de comprobantes difiere según tipo (factura, boleta, nota de crédito)</td><td>Una fábrica por tipo, con validaciones propias de cada documento</td><td>Desplaza complejidad a la creación; si se abusa, oculta reglas de negocio</td></tr>
+            <tr><td><em>Template Method</em></td><td>El flujo de emisión es idéntico y solo varían pasos concretos por tipo de documento</td><td>Un método plantilla define la secuencia; las subclases concretan los pasos variables</td><td>Acopla por herencia; dificulta combinar variaciones independientes</td></tr>
+            <tr><td><em>Decorator</em></td><td>Se requiere registro de auditoría y reintento sin ensuciar la lógica de emisión</td><td>Decoradores que envuelven el cliente del OSE añadiendo bitácora y política de reintento</td><td>Las cadenas largas de decoradores complican la depuración</td></tr>
+            <tr><td><em>Observer</em></td><td>Varias áreas deben reaccionar a la confirmación de una reserva (cupos, contabilidad, notificaciones)</td><td>Publicación de un evento de dominio al que se suscriben manejadores independientes</td><td>Dificulta seguir el flujo de control y exige idempotencia en los suscriptores</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> La columna de consecuencias no es opcional: un patrón propuesto sin consecuencia declarada debe rechazarse en la revisión de diseño.</p>
+        <p class="ova-apa-tabla__nota"><strong>Fuente:</strong> elaboración propia a partir de Gamma et al. (1995) y Richards y Ford (2020).</p>
+      </figure>
+
+      <p data-reveal><strong>Importante. </strong>Un patrón es una respuesta a un problema, no un objetivo en sí mismo. La pregunta correcta nunca es «¿qué patrón uso aquí?», sino «¿qué está cambiando, con qué frecuencia y en qué dirección?». Si algo no varía, encapsular su variación es costo puro. El criterio operativo que conviene adoptar es el de la variación demostrada: introduzca un patrón cuando existan al menos dos variantes reales del comportamiento, o cuando un requisito trazable anticipe la tercera. Antes de eso, la solución simple y directa es técnicamente superior.</p>
+      <p data-reveal>Los <strong>principios SOLID</strong> operan en un nivel distinto. No proponen soluciones, proponen criterios para distribuir responsabilidades y orientar dependencias. Son cinco y conviene enunciarlos con precisión, porque las versiones simplificadas que circulan son engañosas.</p>
+
+      <!-- Pestañas verticales (catálogo): «Pestaña N» y «Título del contenido:» no se muestran; el título del contenido
+           encabeza el panel, sin negrilla (en el Word solo va en negrilla la etiqueta), como en gov-u01-dcc. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Los cinco principios SOLID</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--vertical" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Responsabilidad única</strong></button>
+          <button class="ova-tabs__btn"><strong>Abierto-cerrado</strong></button>
+          <button class="ova-tabs__btn"><strong>Sustitución de Liskov</strong></button>
+          <button class="ova-tabs__btn"><strong>Segregación de interfaces</strong></button>
+          <button class="ova-tabs__btn"><strong>Inversión de dependencias</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><h4>Principio de Responsabilidad Única (SRP)</h4><p>El <strong>Principio de Responsabilidad Única</strong> (SRP) establece que un módulo debe tener una sola razón para cambiar, entendida como un solo actor o interesado que pueda solicitar ese cambio. No dice «una clase, una función»: dice que las responsabilidades que responden a interesados distintos no deben vivir juntas. En Andes Travel, la clase que calcula la comisión de la agencia (responde a Gerencia Comercial) y la que calcula el IGV (responde a la normativa tributaria y a Contabilidad) deben estar separadas, aunque ambas «hagan cálculos sobre el precio».</p></div>
+          <div class="ova-tabs__panel"><h4>Principio Abierto-Cerrado (OCP)</h4><p>El <strong>Principio Abierto-Cerrado</strong> (OCP) establece que un módulo debe estar abierto a la extensión y cerrado a la modificación: debe ser posible agregar comportamiento nuevo sin editar el código existente que ya funciona. En la práctica esto se logra con abstracciones estables y puntos de extensión explícitos. Cuando agregar un nuevo canal de venta obliga a modificar una cadena de condicionales en seis archivos, el principio está siendo violado y el síntoma es medible: el costo de cada canal nuevo crece en lugar de mantenerse constante.</p></div>
+          <div class="ova-tabs__panel"><h4>Principio de Sustitución de Liskov (LSP)</h4><p>El <strong>Principio de Sustitución de Liskov</strong> (LSP) establece que un objeto de un subtipo debe poder reemplazar a uno de su supertipo sin alterar la corrección del programa. Su violación más común no está en la firma de los métodos sino en el contrato: una subclase que lanza una excepción donde la superclase prometía un valor, o que exige una precondición más fuerte, rompe a sus clientes, aunque compile perfectamente.</p></div>
+          <div class="ova-tabs__panel"><h4>Principio de Segregación de Interfaces (ISP)</h4><p>El <strong>Principio de Segregación de Interfaces</strong> (ISP) establece que ningún cliente debe depender de métodos que no utiliza. Interfaces amplias generan dependencias artificiales: un componente que solo necesita consultar disponibilidad no debería depender de una interfaz que además permite anular reservas y emitir reembolsos.</p></div>
+          <div class="ova-tabs__panel"><h4>Principio de Inversión de Dependencias (DIP)</h4><p>El <strong>Principio de Inversión de Dependencias</strong> (DIP) establece que los módulos de alto nivel no deben depender de los de bajo nivel; ambos deben depender de abstracciones, y las abstracciones no deben depender de los detalles. Es el principio decisivo para esta unidad, porque es el fundamento técnico de las arquitecturas <em>Clean</em> y Hexagonal. Note la sutileza: la abstracción debe pertenecer al módulo de alto nivel, no al de bajo nivel. Si la interfaz del repositorio se define en la capa de infraestructura, la dependencia no se ha invertido, solo se ha disfrazado.</p></div>
+        </div>
+      </div>
+
+      <p data-reveal>La siguiente tabla resume el síntoma observable de incumplimiento de cada principio y su corrección típica.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 5. -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 5</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Principios SOLID: síntoma observable de incumplimiento y corrección típica</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong>Principio</strong></th><th><strong>Síntoma observable en el código</strong></th><th><strong>Corrección típica</strong></th></tr></thead>
+          <tbody>
+            <tr><td>Responsabilidad única</td><td>Una clase cambia por pedidos de áreas distintas; sus pruebas se rompen por motivos no relacionados</td><td>Separar por actor o interesado que origina el cambio</td></tr>
+            <tr><td>Abierto-cerrado</td><td>Cada nueva variante exige editar condicionales dispersos</td><td>Introducir una abstracción y una implementación por variante</td></tr>
+            <tr><td>Sustitución de Liskov</td><td>El cliente verifica el tipo concreto antes de usar el objeto</td><td>Revisar contratos: precondiciones, poscondiciones e invariantes</td></tr>
+            <tr><td>Segregación de interfaces</td><td>Implementaciones con métodos vacíos o que lanzan «no soportado»</td><td>Dividir la interfaz por rol de cliente</td></tr>
+            <tr><td>Inversión de dependencias</td><td>El dominio importa clases del marco de trabajo o del controlador de base de datos</td><td>Definir la interfaz en el dominio e implementarla en infraestructura</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Los síntomas son indicios, no pruebas; deben confirmarse analizando el historial de cambios del módulo.</p>
+        <p class="ova-apa-tabla__nota"><strong>Fuente:</strong> elaboración propia a partir de Martin (2018).</p>
+      </figure>
+
+      <p data-reveal>Detrás de los cinco principios hay dos propiedades más básicas que conviene nombrar con precisión, porque son las que usted encontrará en el código.</p>
+
+      <!-- Lista de viñetas (catálogo) -->
+      <ul class="ova-vinetas" data-reveal>
+        <li><strong>Cohesión. </strong>Mide el grado en que los elementos de un módulo pertenecen juntos: un módulo cohesivo tiene una razón de ser enunciable en una frase sin conjunciones.</li>
+        <li><strong>Acoplamiento. </strong>Mide el grado de dependencia entre módulos. La meta no es eliminarlo ―un sistema sin dependencias no hace nada― sino gestionarlo: preferir dependencias hacia abstracciones estables y evitar dependencias hacia detalles volátiles.</li>
+      </ul>
+
+      <p data-reveal>Un criterio experto que rara vez se explicita: <strong>el acoplamiento importa en proporción a la diferencia de tasas de cambio</strong>.</p>
+      <p data-reveal>Dos módulos que cambian siempre juntos y por la misma razón pueden estar fuertemente acoplados sin costo; el problema aparece cuando un módulo estable depende de uno volátil. Antes de refactorizar, revise el historial del repositorio: qué archivos cambian juntos y con qué frecuencia es el mejor indicio empírico de dónde está el acoplamiento que duele.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo; raya larga en el Word): «Para tener en cuenta», amarillo. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Al aplicar SOLID, tenga en cuenta que estos principios describen propiedades deseables de un diseño maduro, no una lista de verificación para código nuevo. Aplicarlos de manera anticipada y total produce una arquitectura sobredimensionada: capas de abstracción sin variantes que las justifiquen, interfaces con una sola implementación y mapeadores que solo copian campos. Una forma responsable de usarlos consiste en emplearlos como instrumento de diagnóstico sobre código que ya existe y que duele: identifique el módulo que más cambia, analice por qué cambia y aplique el principio que corresponda a ese dolor específico.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Ese diagnóstico se formaliza en la <strong>revisión de diseño</strong>. Una revisión útil no consiste en que el equipo revise un diagrama y opine, sino en recorrer, para cada decisión relevante, cuatro preguntas en orden:</p>
+
+      <!-- Lista numerada con cuadro (catálogo): el número lo pone la pieza. -->
+      <ol class="ova-numerada ova-numerada--cuadro" data-reveal>
+        <li>¿Qué requisito o variación la motiva?</li>
+        <li>¿Qué alternativas se consideraron y por qué se descartaron?</li>
+        <li>¿Qué consecuencia negativa se asume?</li>
+        <li>¿Cómo se comprobará que la decisión funciona?</li>
+      </ol>
+
+      <p data-reveal>Si alguna no tiene respuesta, la decisión vuelve al autor. Conviene que la conduzca alguien distinto de quien propone y que su duración esté acotada.</p>
+      <p data-reveal><strong>Ejemplo contextualizado.</strong> El siguiente caso evidencia cómo <em>Strategy</em> y el principio de inversión de dependencias resuelven un requisito trazable de Andes Travel.</p>
+
+      <!-- Acordeón (catálogo): «Ítem N» no se muestra. -->
+      <h3 class="ova-rotulo" data-reveal><strong><em>Strategy</em> e inversión de dependencias en la tarificación de Andes Travel</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Despliegue cada sección para conocer su contenido.</p>
+      <div class="ova-acordeon" data-reveal>
+        <div class="ova-acordeon__item is-open">
+          <button class="ova-acordeon__head"><span><strong>El requisito y sus variantes</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>El requisito REQ-TAR-004 exige aplicar la tarifa vigente del contrato de la agencia en la fecha de la reserva. Existen tres canales con reglas distintas y Gerencia Comercial anticipa un cuarto para el próximo año.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Puerto y estrategias en el núcleo</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>El equipo define, en el núcleo de dominio, el puerto CalculadoraDeTarifa, con una operación que recibe una reserva y devuelve un desglose de precio. En el mismo núcleo se implementan tres estrategias: TarifaCounter, TarifaWeb y TarifaAgenciaAliada; esta última consulta un puerto RepositorioDeContratos cuya interfaz también pertenece al dominio. La infraestructura implementa ese repositorio contra la base de datos existente.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Selección de la estrategia</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>El caso de uso de creación de reserva depende únicamente de la abstracción, y la selección de la estrategia se resuelve mediante una fábrica que traduce el canal de venta en la implementación correspondiente.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Resultado verificable</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Las reglas de tarifa pueden probarse sin base de datos, agregar el cuarto canal no modifica el caso de uso, y la regla de vigencia contractual queda en un solo lugar, con su propio conjunto de pruebas sobre fechas límite.</p></div></div>
+        </div>
+      </div>
+
+      <p data-reveal>Note que la decisión está justificada por un requisito, no por elegancia: existen tres variantes reales y una cuarta anticipada, de modo que la condición de variación demostrada se cumple.</p>
+      <p data-reveal><strong>Contraejemplo.</strong> La siguiente situación le permite identificar una decisión de diseño equivocada y contrastarla con la aplicación adecuada.</p>
+
+      <!-- Pestañas verticales (catálogo), mismo aspecto que «Los cinco principios SOLID». -->
+      <h3 class="ova-rotulo" data-reveal><strong>El <em>Singleton</em> como contenedor de reglas de tarifa</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--vertical" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>La propuesta</strong></button>
+          <button class="ova-tabs__btn"><strong>Las consecuencias</strong></button>
+          <button class="ova-tabs__btn"><strong>La corrección</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><h4>Una clase única con todas las reglas</h4><p>Para resolver el mismo problema de tarificación, otro equipo implementa una clase GestorDeTarifas como <em>Singleton</em>, que mantiene en memoria las reglas vigentes, las recarga desde la base de datos cada cierto tiempo y expone un método con un condicional por canal. La justificación declarada es razonable en apariencia: «así garantizamos una sola fuente de verdad y evitamos consultas repetidas».</p></div>
+          <div class="ova-tabs__panel"><h4>Costos severos que aparecen tarde</h4><p>El estado mutable compartido hace que las pruebas se contaminen entre sí y dependan del orden de ejecución; el condicional por canal viola el principio abierto-cerrado, de modo que cada canal nuevo obliga a modificar código probado; la dependencia directa a la base de datos dentro del <em>Singleton</em> impide probar la regla de vigencia sin infraestructura; y, al ser accesible globalmente, cualquier módulo puede invocarlo, con lo que se pierde la trazabilidad de quién aplica qué regla.</p></div>
+          <div class="ova-tabs__panel"><h4>Estrategias inyectadas desde el dominio</h4><p>El problema no es el patrón <em>Singleton</em> en abstracto ―tiene usos legítimos, como un punto de acceso a un recurso verdaderamente único e inmutable―, sino su empleo como contenedor de estado mutable y de reglas de negocio variables. La corrección consiste en reemplazarlo por estrategias inyectadas a través de abstracciones definidas en el dominio, tal como se describió en el ejemplo anterior.</p></div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Error frecuente. </strong>El sobrediseño anticipatorio: introducir fábricas, interfaces y capas de indirección para variaciones que nadie ha solicitado.</p>
+
+      <!-- Lista numerada con cuadro (catálogo) -->
+      <ol class="ova-numerada ova-numerada--cuadro" data-reveal>
+        <li><span><strong>Por qué ocurre. </strong>El patrón se asocia a madurez profesional, y es más gratificante resolver un problema imaginado que uno real.</span></li>
+        <li><span><strong>Consecuencias. </strong>Aumenta el costo de lectura del código, las pruebas verifican plomería en lugar de reglas de negocio y el diseño se vuelve más rígido: una abstracción prematura suele estar mal ubicada y, cuando llega la variación real, no sirve.</span></li>
+        <li><span><strong>Cómo se detecta. </strong>Cuente implementaciones: si una interfaz tiene una sola implementación productiva y ningún requisito trazable anticipa la segunda, es indirección sin valor.</span></li>
+        <li><span><strong>Cómo se corrige. </strong>Elimine la abstracción y vuelva a la solución directa; es mucho más barato introducir un patrón cuando aparece la segunda variante que desmontar una jerarquía equivocada.</span></li>
+      </ol>
+
+      <p data-reveal><strong>Criterio de aceptación. </strong>El uso de patrones y principios en un diseño cumple el estándar esperado cuando se verifican estos seis criterios.</p>
+
+      <!-- Lista de viñetas con cuadro (catálogo) -->
+      <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+        <li>Cada patrón responde a un requisito trazable o a una variación demostrada, y su consecuencia negativa está escrita.</li>
+        <li>Ninguna interfaz del dominio tiene una única implementación sin justificación registrada.</li>
+        <li>Las reglas de negocio se prueban sin base de datos, red ni marco de trabajo.</li>
+        <li>El dominio no importa marcos de trabajo, controladores de persistencia ni tipos del canal de entrada.</li>
+        <li>Una variante nueva no exige modificar archivos existentes, salvo el punto único de configuración.</li>
+        <li>Cada abstracción está definida en el módulo que la consume, no en el que la implementa.</li>
+      </ul>
+
+      <p data-reveal>Si el dominio importa marcos de trabajo o tipos de infraestructura, la arquitectura no puede considerarse limpia por más que su estructura de carpetas lo sugiera.</p>
+      <p data-reveal><strong>Ejercicio desarrollado.</strong> Este ejercicio le permite pasar del reconocimiento memorístico de los patrones GoF y SOLID al diagnóstico de un problema concreto. La práctica se concentra en relacionar un síntoma observable con una responsabilidad, una variación o una dependencia y en justificar el costo de la corrección propuesta.</p>
+
+      <!-- Slider de pasos (catálogo): «Paso N:» no se muestra (el número lo pone la pieza). Sin imágenes: el texto va a
+           todo el ancho. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Diagnostique un problema de diseño y seleccione una corrección con SOLID</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada botón numerado para conocer su información.</p>
+      <div class="ova-tabs ova-tabs--pasos" data-reveal>
+        <p class="ova-tabs__situacion"><strong>Situación:</strong> En Andes Travel, una clase GestorDeTarifas contiene reglas para <em>counter</em>, web y agencias aliadas, además de consultar directamente la base de datos y decidir mediante condicionales qué tarifa aplicar. Cada nuevo canal exige modificar la misma clase y las pruebas requieren infraestructura.</p>
+        <div class="ova-tabs__marco">
+          <div class="ova-tabs__nav">
+            <button class="ova-tabs__btn is-active"><span class="ova-tabs__num">1</span><span>Identifique los síntomas</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">2</span><span>Determine el principio comprometido</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">3</span><span>Identifique la variación</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">4</span><span>Ubique la responsabilidad</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">5</span><span>Declare una consecuencia</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">6</span><span>Defina la prueba</span></button>
+          </div>
+          <div class="ova-tabs__panels">
+            <div class="ova-tabs__panel is-active"><div class="ova-tabs__media"><div>
+              <h4><strong>Identifique los síntomas</strong></h4>
+              <p>Cada canal nuevo obliga a modificar la misma clase, las reglas se eligen con condicionales y las pruebas no pueden ejecutarse sin infraestructura.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Determine el principio comprometido</strong></h4>
+              <p>El condicional por canal obliga a editar la selección de reglas al añadir un canal: revise OCP. La consulta directa a la base introduce un detalle externo en la lógica de tarifas: revise DIP.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Identifique la variación</strong></h4>
+              <p>Lo que varía son las reglas de tarifa por canal: <em>counter</em>, web y agencias aliadas. La propuesta responde a esas variantes y no obliga a introducir patrones en responsabilidades que no los necesitan.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Ubique la responsabilidad</strong></h4>
+              <p>Defina CalculadoraDeTarifa como contrato del núcleo y una estrategia por regla de canal; la estrategia que necesita contratos usa RepositorioDeContratos, implementado por un adaptador externo. El caso de uso recibe la estrategia y no conoce JDBC.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Declare una consecuencia</strong></h4>
+              <p>El costo es mantener estrategias, contratos y composición de dependencias.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Defina la prueba</strong></h4>
+              <p>Compruebe cada tarifa con un repositorio doble y una fecha de contrato definida.</p>
+            </div></div></div>
+          </div>
+          <div class="ova-tabs__pie">
+            <span class="ova-tabs__cuenta" aria-live="polite"></span>
+            <div class="ova-tabs__flechas">
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="-1" aria-label="Paso anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="1" aria-label="Paso siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación. </strong>El diagnóstico parte de un síntoma verificable y no de la intención de aplicar un patrón; el principio SOLID está justificado; el patrón responde a una variación real; la responsabilidad queda ubicada de forma concreta; se declara una consecuencia y existe un mecanismo de verificación.</p>
+      <p data-reveal>El siguiente recurso presenta errores habituales de diseño orientado a objetos y la aplicación de los cinco principios SOLID sobre un ejemplo. Es pertinente para contrastar la diferencia entre introducir abstracciones con intención y acumular complejidad sin un problema verificable.</p>
+
+      <!-- Video (catálogo) · WordPress.tv, enlace del Word (https://wordpress.tv/2016/11/08/brian-reed-creating-solid-not-stupid-plugins-and-themes/):
+           va dentro de la pantalla con el reproductor de WordPress (arquitecto, 2026-11-25). «Leyenda:» no se muestra;
+           sin «Video N.», que el Word no trae. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://video.wordpress.com/embed/O1DOUYxo" title="Creating SOLID (not STUPID) plugins and themes" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> Reed, B. (2016, 8 de noviembre). <em>Creating SOLID (not STUPID) plugins and themes</em> [video]. WordPress.tv.
+        </figcaption>
+      </figure>
+
+      <p data-reveal><strong>Alternativa textual en español. </strong>Los principios SOLID ayudan a revisar responsabilidades y dependencias. En GestorDeTarifas, separar reglas variables del acceso a datos permite revisar OCP y DIP: el caso de uso utiliza un contrato del núcleo y el adaptador implementa la comunicación externa. Compruebe el cambio con reglas de tarifa ejecutables sin base de datos y declare el costo de mantener estrategias e interfaces. No toda interfaz es sobrediseño: puede proteger una frontera o facilitar pruebas.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo; raya larga en el Word): «Para reflexionar», dorado. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--reflexion">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:comment-question-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para reflexionar</strong></h4>
+            <p>En el caso de las reglas de cálculo de Andes Travel, ¿qué principio SOLID debería revisar primero y qué cambio observable esperaría en la estructura del código? Responda indicando el síntoma, el principio y el cambio estructural.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>SOLID debe utilizarse como criterio para distribuir responsabilidades y gobernar dependencias, no como una lista de reglas aisladas. La pregunta profesional siempre es qué problema concreto se está corrigiendo y qué consecuencia introduce la solución.</p>
+      <p data-reveal>Con este vocabulario disponible, el paso siguiente es aplicarlo a escala de sistema completo. Eso es exactamente lo que proponen las dos arquitecturas que la asignatura ha adoptado como referencia.</p>
+
+      <section class="ua-seccion" id="tema2-2" data-reveal>
+        <h2 class="ua-seccion__titulo">2.2 <em>Clean Architecture</em> y <em>Hexagonal Architecture</em></h2>
+      </section>
+
+      <p data-reveal>Las dos arquitecturas que se estudian en este subtema comparten una misma tesis y difieren en el énfasis.</p>
+      <!-- DESVIACIÓN DEL DI · DISEÑO: la tesis va en un Bloque destacado - fondo claro sin título para cortar ocho bloques
+           de texto seguidos (revisión del diagramador, aprobada por el arquitecto el 2026-11-26). Texto literal; capa editorial. -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:shield-star-outline"></iconify-icon></span>
+          <div>
+            <p>Las reglas del negocio son el activo más valioso y duradero de un sistema; por eso, <strong>las dependencias del código deben apuntar desde los detalles hacia las reglas y nunca a la inversa</strong>.</p>
+          </div>
+        </div>
+      </div>
+      <p data-reveal>La base de datos, el marco de trabajo web, el proveedor de mensajería y la interfaz de usuario son detalles que cambian con el tiempo. Esa tesis es, en esencia, la aplicación del principio de inversión de dependencias a la escala del sistema completo.</p>
+      <p data-reveal>La <strong>arquitectura hexagonal</strong>, también llamada de <strong>puertos y adaptadores</strong>, fue formulada por Alistair Cockburn y publicada en 2005 con un objetivo explícito: permitir que una aplicación sea gobernada indistintamente por usuarios, programas, pruebas automatizadas o guiones por lotes, y que pueda desarrollarse y probarse aislada de los dispositivos y bases de datos con los que finalmente operará (Cockburn, 2005). Se trata de una fuente fundacional cuya vigencia se justifica porque define el patrón original y porque el propio autor la ha mantenido y precisado en publicaciones posteriores.</p>
+
+      <!-- Ilustración de cuerpo (.ova-ilustracion), aprobada por el arquitecto (2026-11-28); la única del tema, que ya
+           va cargado de piezas del Word. Concepto pedido por el arquitecto: la arquitectura hexagonal, P595, «gobernada
+           indistintamente por usuarios, programas, pruebas automatizadas o guiones por lotes, y… probarse aislada de
+           los dispositivos y bases de datos». Sustituye a «Detalles que cambian». Dibuja la escena del objetivo, no la
+           estructura de la Figura 1 (regla 8). EDITORIAL · el pie y el texto alternativo no vienen del DI.
+           Guion en insumos/ILUSTRACIONES.md -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-gobernada-indistintamente.svg" alt="Un banco de pruebas. En el centro, bajo una campana de vidrio, una pieza amarilla de seis lados: la aplicación. A su izquierda, una consola con una sola ranura, unida a la aplicación por un cable. En la ranura hay una tarjeta con una lista de comprobaciones marcadas, la prueba automatizada; al lado esperan otras tres tarjetas del mismo tamaño: una persona, la ventana de un programa y una pila de hojas, el guion por lotes. A la derecha, lejos del banco y sin conectar, dibujados en línea punteada, una base de datos y un dispositivo." />
+        <figcaption>La misma aplicación la gobierna un usuario, un programa, una prueba automatizada o un guion por lotes, y se prueba aislada de los dispositivos y bases de datos con los que finalmente operará.</figcaption>
+      </figure>
+
+      <p data-reveal><strong>Puerto y adaptador. </strong>Un <strong>puerto</strong> es una interfaz que expresa una intención de conversación del núcleo de la aplicación con el exterior, definida en los términos del dominio y no de la tecnología. Un <strong>adaptador</strong> es una implementación que conecta ese puerto con una tecnología concreta.</p>
+      <p data-reveal>Los puertos se clasifican en dos grupos según quién inicia la interacción.</p>
+
+      <!-- Lista de viñetas con cuadro (catálogo) -->
+      <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+        <li><strong>Puertos de entrada. </strong>Dirigidos por actores primarios, son invocados desde afuera hacia el núcleo: un controlador HTTP, un consumidor de mensajes o una prueba automatizada usan estos puertos para pedirle algo a la aplicación.</li>
+        <li><strong>Puertos de salida. </strong>Dirigidos hacia actores secundarios, son invocados por el núcleo hacia afuera: persistencia, envío de comprobantes al OSE, notificaciones.</li>
+      </ul>
+
+      <p data-reveal>La distinción es decisiva porque determina dónde se declara la interfaz: en ambos casos pertenece al núcleo, pero en los puertos de salida esa pertenencia es la que produce la inversión de dependencias.</p>
+
+      <!-- Bloque destacado - fondo oscuro (catálogo). EDITORIAL · el icono. -->
+      <div class="ova-destacados ova-destacados--oscuro ova-destacados--marca" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:lightbulb-on-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Dato curioso</strong></h4>
+            <p>La figura del hexágono no tiene significado matemático: Cockburn eligió esa forma porque ofrecía espacio visual para dibujar varios puertos alrededor del núcleo y porque rompía la lectura jerárquica de «arriba» y «abajo» propia de las arquitecturas en capas. Un sistema puede tener tres puertos o doce.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>La <strong><em>Clean Architecture</em></strong>, formulada por Robert C. Martin (2018), organiza la misma idea en círculos concéntricos y aporta una regla explícita, la <strong>regla de dependencia</strong>: las dependencias del código fuente solo pueden apuntar hacia adentro, hacia las políticas de mayor nivel.</p>
+
+      <!-- Proceso escalonado (catálogo): «Texto junto a la escalera» como Lema y Lema 2; «Paso 01 ·» va en el número.
+           Iconos de la Nota para el agente (diamante, lista de tareas, enchufe, servidor). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Los cuatro niveles de la <em>Clean Architecture</em></strong></h3>
+      <p data-reveal>Avance desde el nivel más interno, las entidades, hasta el más externo, los marcos y controladores.</p>
+      <div class="ova-ciclo ova-ciclo--escalonado" data-reveal>
+        <svg class="ova-ciclo__escalera" viewBox="0 0 420 420" role="img"
+             aria-label="Escalera de cuatro peldaños de cuadros, del 01 al 04; sobre el último, un sol. Al lado: 4 niveles del núcleo hacia el exterior.">
+          <g class="ova-ciclo__peldano"><rect class="ova-ciclo__cima" x="36" y="318" width="74" height="74"/><text x="73" y="362" text-anchor="middle" font-size="22" font-weight="800">01</text></g>
+          <g class="ova-ciclo__peldano"><rect class="ova-ciclo__pila" x="118" y="318" width="74" height="74"/><rect class="ova-ciclo__cima" x="118" y="236" width="74" height="74"/><text x="155" y="280" text-anchor="middle" font-size="22" font-weight="800">02</text></g>
+          <g class="ova-ciclo__peldano"><rect class="ova-ciclo__pila" x="200" y="318" width="74" height="74"/><rect class="ova-ciclo__pila" x="200" y="236" width="74" height="74"/><rect class="ova-ciclo__cima" x="200" y="154" width="74" height="74"/><text x="237" y="198" text-anchor="middle" font-size="22" font-weight="800">03</text></g>
+          <g class="ova-ciclo__peldano"><rect class="ova-ciclo__pila" x="282" y="318" width="74" height="74"/><rect class="ova-ciclo__pila" x="282" y="236" width="74" height="74"/><rect class="ova-ciclo__pila" x="282" y="154" width="74" height="74"/><rect class="ova-ciclo__cima" x="282" y="72" width="74" height="74"/><text x="319" y="116" text-anchor="middle" font-size="22" font-weight="800">04</text></g>
+          <g class="ova-ciclo__sol" stroke-width="3" stroke-linecap="round"><line x1="328.0" y1="34.0" x2="341.0" y2="34.0"/><line x1="327.3" y1="37.4" x2="334.7" y2="40.5"/><line x1="325.4" y1="40.4" x2="334.6" y2="49.6"/><line x1="322.4" y1="42.3" x2="325.5" y2="49.7"/><line x1="319.0" y1="43.0" x2="319.0" y2="56.0"/><line x1="315.6" y1="42.3" x2="312.5" y2="49.7"/><line x1="312.6" y1="40.4" x2="303.4" y2="49.6"/><line x1="310.7" y1="37.4" x2="303.3" y2="40.5"/><line x1="310.0" y1="34.0" x2="297.0" y2="34.0"/><line x1="310.7" y1="30.6" x2="303.3" y2="27.5"/><line x1="312.6" y1="27.6" x2="303.4" y2="18.4"/><line x1="315.6" y1="25.7" x2="312.5" y2="18.3"/><line x1="319.0" y1="25.0" x2="319.0" y2="12.0"/><line x1="322.4" y1="25.7" x2="325.5" y2="18.3"/><line x1="325.4" y1="27.6" x2="334.6" y2="18.4"/><line x1="327.3" y1="30.6" x2="334.7" y2="27.5"/></g>
+          <text class="ova-ciclo__lema" x="36" y="72" font-size="21" font-weight="800">4 niveles</text>
+          <text class="ova-ciclo__lema" x="36" y="98" font-size="16" font-weight="300" opacity=".75">del núcleo hacia el exterior.</text>
+        </svg>
+        <div class="ova-ciclo__pasos">
+          <div class="ova-ciclo__paso">
+            <div class="ova-ciclo__num">Paso 01</div>
+            <h3 class="ova-ciclo__titulo"><iconify-icon icon="mdi:diamond-outline"></iconify-icon><strong>Entidades</strong></h3>
+            <p class="ova-ciclo__desc">Reglas de negocio de toda la empresa, independientes de la aplicación.</p>
+          </div>
+          <div class="ova-ciclo__paso">
+            <div class="ova-ciclo__num">Paso 02</div>
+            <h3 class="ova-ciclo__titulo"><iconify-icon icon="mdi:format-list-checks"></iconify-icon><strong>Casos de uso</strong></h3>
+            <p class="ova-ciclo__desc">Reglas específicas de la aplicación, que orquestan entidades para cumplir una intención.</p>
+          </div>
+          <div class="ova-ciclo__paso">
+            <div class="ova-ciclo__num">Paso 03</div>
+            <h3 class="ova-ciclo__titulo"><iconify-icon icon="mdi:power-plug-outline"></iconify-icon><strong>Adaptadores de interfaz</strong></h3>
+            <p class="ova-ciclo__desc">Controladores, presentadores y <em>gateways</em>, que traducen entre el formato conveniente para los casos de uso y el conveniente para agentes externos.</p>
+          </div>
+          <div class="ova-ciclo__paso">
+            <div class="ova-ciclo__num">Paso 04</div>
+            <h3 class="ova-ciclo__titulo"><iconify-icon icon="mdi:server"></iconify-icon><strong>Marcos y controladores</strong></h3>
+            <p class="ova-ciclo__desc">La base de datos, el marco web, el cliente HTTP.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Nada en un nivel interior puede conocer nada de un nivel exterior: ni nombres de clase, ni funciones, ni variables, ni estructuras de datos.</p>
+      <p data-reveal>Es la misma tesis con distinto énfasis. La hexagonal enfatiza la simetría entre lo que entra y lo que sale, y resulta clara para razonar sobre pruebas y sustitución de tecnologías; la <em>Clean</em> enfatiza la estratificación de políticas y resulta clara para razonar sobre qué regla pertenece a qué nivel. En la práctica se implementan de manera casi idéntica, y el sílabo admite cualquiera de las dos siempre que el diseño mantenga <strong>coherencia interna</strong>: vocabulario, dirección de dependencias y asignación de responsabilidades consistentes en todo el sistema. Mezclar nomenclaturas sin criterio produce diseños que nadie puede navegar.</p>
+
+      <!-- Comparativo (catálogo), neutro -->
+      <h3 class="ova-rotulo" data-reveal><strong>Elementos diferenciadores de las dos arquitecturas</strong></h3>
+      <div class="ova-vs" data-reveal>
+        <div class="ova-vs__card">
+          <span class="ova-vs__card-tag"><strong><em>Clean Architecture</em></strong></span>
+          <p>Se organiza en capas o círculos concéntricos que representan niveles de responsabilidad. Separa las políticas de negocio de los detalles de implementación mediante la regla de dependencia: el código apunta hacia las políticas de mayor nivel. Sus elementos son entidades, casos de uso, interfaces y mecanismos externos. Enfatiza la separación de responsabilidades y la organización de las políticas de negocio.</p>
+        </div>
+        <div class="ova-vs__divider">VS</div>
+        <div class="ova-vs__card ova-vs__card--alt">
+          <span class="ova-vs__card-tag"><strong><em>Hexagonal Architecture</em></strong></span>
+          <p>Conecta el núcleo de dominio y aplicación con el exterior mediante puertos y adaptadores. Aísla el núcleo de los mecanismos externos de entrada y salida: los adaptadores dependen de los contratos que define el núcleo. Sus elementos son el núcleo, los puertos de entrada y salida, y los adaptadores. Enfatiza la interacción con el exterior mediante adaptadores intercambiables.</p>
+        </div>
+      </div>
+
+      <p data-reveal>La comparación es descriptiva: el sílabo permite adoptar cualquiera de las dos arquitecturas, siempre que el diseño mantenga coherencia interna con los requisitos y los criterios de calidad.</p>
+      <p data-reveal><strong>Elementos comunes. </strong>Ambas arquitecturas buscan reducir el acoplamiento, proteger las reglas de negocio y facilitar las pruebas, el mantenimiento y la evolución del <em>software</em>. Ninguna es universalmente superior: la elección depende de los requisitos, los atributos de calidad y las restricciones del sistema.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo; raya larga en el Word): «Para reflexionar», dorado. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--reflexion">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:comment-question-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para reflexionar</strong></h4>
+            <p>Andes Travel Perú S.A.C. necesita desarrollar una plataforma de reservas que gestione las reglas de negocio independientemente de los proveedores de pago y de los canales de atención; además, debe facilitar las pruebas automatizadas y permitir sustituir estos servicios externos sin modificar la lógica central. ¿Cuál de las dos arquitecturas elegiría para orientar el diseño y con qué criterio técnico justificaría su decisión? Considere al menos dos criterios ―independencia de las reglas de negocio, facilidad para sustituir integraciones externas, testabilidad o mantenibilidad― y explique qué elementos de la arquitectura seleccionada permitirían satisfacerlos.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>La Figura 1 sintetiza la estructura de puertos y adaptadores del sistema de Andes Travel, de modo que usted pueda identificar en un solo vistazo la dirección de las dependencias y la ubicación de cada responsabilidad.</p>
+
+      <!-- Imagen con leyenda (catálogo) · Figura 1: el Word la rotula «Figura», que no está en el catálogo; va como
+           Imagen con leyenda (arquitecto, 2026-11-25; como gov-u01-dcc). El Word no trae su bloque de diseño gráfico
+           (ERRORES-ORIGEN P1, Pregunta, no bloquea): la figura se pone tal como llegó, con sus erratas menores.
+           Texto alternativo oficial. Nota y Fuente visibles en el pie, sin cursiva (ova:extras). DISEÑO: en celular
+           conserva 720 px y se desliza (ova-figura--desliza, ova:extras). -->
+      <figure class="ova-figura ova-figura--plana ova-figura--desliza" data-reveal>
+        <div class="ova-figura__hero">
+          <img src="assets/img/curso/01_fig_arquitecturaeingenieriadesoftware.webp"
+               alt="Diagrama de arquitectura hexagonal de software que representa el núcleo de una aplicación con dominio y casos de uso, conectado mediante puertos y adaptadores de entrada y salida a interfaces web, aplicaciones, repositorios de datos, servicios externos y sistemas de notificación." />
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Figura 1.</strong> <em>Estructura de puertos y adaptadores del sistema de reservas y facturación de Andes Travel Perú S.A.C.</em>
+          <p class="ova-figura__nota"><strong>Nota.</strong> Las flechas representan dependencias del código fuente, no el flujo de datos en tiempo de ejecución; en los puertos de salida ambos sentidos son opuestos, y esa oposición es precisamente el efecto de la inversión de dependencias.</p>
+          <p class="ova-figura__nota"><strong>Fuente:</strong> elaboración propia a partir de Cockburn (2005) y Martin (2018).</p>
+        </figcaption>
+      </figure>
+
+      <!-- P660 literal: el puerto se llama ServicioDeEmisionElectronica aquí y EnvioDeComprobantes en el slider de 2.2
+           (ERRORES-ORIGEN P1, Pregunta, no bloquea). -->
+      <p data-reveal>Analice la figura con atención, porque contiene la idea que más cuesta interiorizar. En tiempo de ejecución, el caso de uso «Emitir comprobante» llama al adaptador del OSE: el flujo de datos va del centro hacia afuera. Pero en el código fuente, el caso de uso no conoce al adaptador: conoce una interfaz ServicioDeEmisionElectronica declarada dentro del núcleo, y es el adaptador el que la implementa y, por tanto, el que depende del núcleo.</p>
+      <p data-reveal>Flujo de control y dependencia de código apuntan en sentidos opuestos. Cuando un equipo dice «implementamos arquitectura hexagonal» pero la interfaz del cliente del OSE está declarada en el paquete de infraestructura, esa inversión no ocurrió.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo): «Importante», azul. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--importante">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Importante</strong></h4>
+            <p>La estructura de carpetas no es la arquitectura. El criterio técnico que distingue una cosa de la otra es único y comprobable: la dirección de las dependencias del código fuente. Es perfectamente posible tener un proyecto con directorios llamados domain, application e infrastructure y, dentro de domain, clases anotadas con etiquetas del marco de persistencia, importaciones del marco web y tipos propios del proveedor de nube. Es uno de los riesgos más costosos: se obtiene el costo de la arquitectura limpia ―más clases, más mapeadores, más indirección― sin ninguno de sus beneficios, porque el dominio sigue siendo imposible de probar y de migrar.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Corresponde ahora pasar al procedimiento. Diseñar un sistema con esta estructura, partiendo de los requisitos ya elicitados, admite una secuencia bastante estable.</p>
+
+      <!-- Imagen con puntos interactivos (hotspots) (catálogo) · 01_inf del diseñador. Cada punto va sobre su número
+           dibujado («Punto N», «Elemento:» y «Texto emergente:» no se muestran). Texto alternativo oficial. El Word no trae
+           su bloque de diseño gráfico (ERRORES-ORIGEN P1). DISEÑO: los globos son largos; la caja crece en celular
+           mientras uno está abierto (ova-hotspots--crece, ova:extras, como en gov-u01-dcc). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Seis pasos para diseñar con puertos y adaptadores</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Pase el cursor sobre cada punto para conocer su contenido.</p>
+      <div class="ova-hotspots ova-hotspots--figura ova-hotspots--crece" data-reveal>
+        <div class="ova-hotspots__img">
+          <img src="assets/img/curso/01_inf_arquitecturaeingenieriadesoftware.webp" alt="Diagrama circular de seis pasos para diseñar un sistema con puertos y adaptadores, desde los casos de uso hasta la verificación de la regla de dependencias." />
+          <div class="ova-hotspot" style="left:32.3%; top:20.7%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">1</div><div class="ova-hotspot__tooltip"><strong>Identifique los casos de uso</strong> A partir de los requisitos funcionales, cada intención completa del negocio, con su curso normal y sus cursos alternativos, se convierte en un caso de uso con una operación de entrada y una de salida bien definidas. En Andes Travel: crear reserva, confirmar pago, emitir comprobante, anular reserva y liquidar comisión de agencia.</div></div>
+          <div class="ova-hotspot" style="left:28.7%; top:49%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">2</div><div class="ova-hotspot__tooltip"><strong>Modele entidades y reglas invariantes</strong> Qué conceptos existen y qué reglas deben cumplirse siempre, independientemente de quién invoque la operación. La regla «una reserva confirmada no puede exceder el cupo disponible del <em>tour</em> en la fecha» pertenece a la entidad, no al controlador ni a la base de datos.</div></div>
+          <div class="ova-hotspot" style="left:32.3%; top:76.3%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">3</div><div class="ova-hotspot__tooltip"><strong>Declare los puertos de salida.</strong> Exprese en lenguaje de dominio los puertos que el núcleo necesita. RepositorioDeReservas.obtenerPorCodigo(codigo) es un puerto; ClienteJdbc.ejecutarConsulta(sql) no lo es. <strong>Si la interfaz menciona tecnología, no es un puerto, es una fuga de detalle.</strong></div></div>
+          <div class="ova-hotspot" style="left:62.9%; top:20.7%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">4</div><div class="ova-hotspot__tooltip"><strong>Implemente los adaptadores.</strong> Uno por tecnología concreta, manteniendo en ellos toda la traducción: mapeo de estructuras, manejo de errores propios del proveedor, políticas de reintento, serialización. El adaptador es el único lugar donde debe aparecer el vocabulario del XML bajo estándar UBL 2.1 o el esquema de la base de datos.</div></div>
+          <div class="ova-hotspot" style="left:66.4%; top:48.8%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">5</div><div class="ova-hotspot__tooltip"><strong>Componga en un único punto</strong> En un único punto de entrada se resuelven las implementaciones concretas y se inyectan las dependencias. Ese ensamblador principal es el único que conoce simultáneamente el dominio y la infraestructura.</div></div>
+          <div class="ova-hotspot" style="left:62.9%; top:76%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">6</div><div class="ova-hotspot__tooltip"><strong>Verifique la regla automáticamente</strong> Existen bibliotecas de pruebas de arquitectura que permiten expresar reglas como «ninguna clase del paquete de dominio puede depender de clases del paquete de infraestructura» y fallar la construcción cuando alguien las incumple. Es la antesala de las funciones de aptitud de la unidad 3.</div></div>
+        </div>
+      </div>
+
+      <p data-reveal>Conviene aterrizar esta secuencia en una estructura concreta. Una organización que funciona bien para un sistema del tamaño de Andes Travel distingue cinco módulos.</p>
+
+      <!-- Tarjetas con icono - izquierda (catálogo): «Tarjeta N» no se muestra. Iconos de la Nota para el agente
+           (diamante, engranaje, base de datos, flecha que entra por una puerta, botón de encendido). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Cinco módulos para un sistema como el de Andes Travel</strong></h3>
+      <div class="ova-tarjetas" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:diamond-outline"></iconify-icon></div>
+            <h4><strong>Dominio</strong></h4>
+            <p>Contiene entidades, objetos de valor, reglas invariantes y las interfaces de los puertos de salida. No depende de ningún otro módulo.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:cog-outline"></iconify-icon></div>
+            <h4><strong>Aplicación</strong></h4>
+            <p>Contiene los casos de uso y depende solo del dominio: aloja orquestación y control transaccional, no reglas de negocio.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:database-outline"></iconify-icon></div>
+            <h4><strong>Infraestructura</strong></h4>
+            <p>Contiene los adaptadores de salida y depende del dominio porque implementa sus interfaces.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:login"></iconify-icon></div>
+            <h4><strong>Entrada</strong></h4>
+            <p>Contiene controladores web, consumidores de mensajes y tareas programadas, y depende de la aplicación.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:power"></iconify-icon></div>
+            <h4><strong>Arranque</strong></h4>
+            <p>Un módulo pequeño que conoce a todos y resuelve la inyección de dependencias.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Ningún módulo, salvo el de arranque, depende de la infraestructura: esa es la comprobación estructural que usted debe poder ejecutar.</p>
+      <p data-reveal>Esta organización tiene una consecuencia directa sobre la <strong>estrategia de pruebas</strong>, que es el beneficio más tangible y el que más rápido convence a un equipo escéptico. Las reglas de dominio se prueban con pruebas unitarias rápidas, sin infraestructura alguna. Los casos de uso se prueban sustituyendo los puertos de salida por implementaciones dobles en memoria, lo que permite verificar la orquestación y los caminos de error sin base de datos ni red. Los adaptadores se prueban con pruebas de integración contra la tecnología real o contra un ambiente de certificación, como el que provee el operador de servicios electrónicos. Y un conjunto reducido de pruebas de extremo a extremo verifica el ensamblaje completo. Si en su proyecto no es posible probar una regla de negocio sin levantar la base de datos, la separación no se logró, con independencia de cómo se llamen los paquetes.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo): «Para tener en cuenta», amarillo. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Al aplicar una arquitectura limpia, tenga en cuenta una condición que decide su éxito o su fracaso: el costo del mapeo entre modelos. Separar el modelo de dominio del modelo de persistencia y del modelo de transporte implica escribir y mantener traducciones. Ese costo es aceptable cuando las reglas de negocio son ricas y estables y la tecnología es volátil; es difícil de justificar cuando el sistema es esencialmente un formulario sobre una tabla. Una decisión responsable consiste en aplicar la separación completa en los módulos con densidad de reglas —tarificación, cupos, facturación en el caso de Andes Travel— y admitir una solución más directa en módulos sin reglas, como la consulta de catálogos. Reconocer esa asimetría no es una concesión: es reconocer que la arquitectura debe responder a los requisitos y no a una doctrina uniforme.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Corresponde también decir cuándo <strong>no</strong> conviene aplicar esta arquitectura, porque un criterio profesional incluye reconocer los límites de la propia herramienta.</p>
+
+      <!-- Tarjetas con foto y descripción (catálogo): «Tema:», «Tarjeta N ·» y «Descripción:» no se muestran. El Word no trae
+           «Imagen sugerida:» ni vincula fotos (ERRORES-ORIGEN P3, Pregunta, no bloquea). EDITORIAL · las tres fotos y sus
+           textos alternos las propuso el agente y las aprobó el arquitecto (2026-11-28): bancos de licencia libre (Unsplash
+           y Pexels), recortadas a 16:10; origen, autor y licencia de cada una en insumos/imagenes/propuestas-agente/FUENTES.md.
+           A validar con el cliente. Tarjeta 3 literal: «la primera» y «la segunda» no nombran a qué remiten
+           (ERRORES-ORIGEN F4, Corregir, no bloquea). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres situaciones que desaconsejan una arquitectura limpia</strong></h3>
+      <div class="ova-tarjetas ova-tarjetas--foto" data-reveal>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/foto-sistema-sin-reglas.webp" alt="Un computador portátil sobre un escritorio, junto a una ventana, con un panel de gráficas de barras en la pantalla." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Sistema sin reglas</strong></h4>
+            <p>Por ejemplo, un panel de reportes sobre datos existentes: no gana nada con tres modelos y dos mapeadores.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/foto-prototipo-de-vida-corta.webp" alt="Un lápiz azul sobre hojas de papel con bocetos de pantallas dibujados a mano." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Prototipo de vida corta</strong></h4>
+            <p>Con validación de negocio pendiente, su inversión en desacoplamiento puede desecharse junto con el producto.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/foto-equipo-sin-experiencia.webp" alt="Dos desarrolladores jóvenes, de espaldas, miran juntos el código en un computador portátil." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Equipo sin experiencia</strong></h4>
+            <p>Sin experiencia previa ni acompañamiento, una arquitectura limpia mal aplicada combina la complejidad de la primera con los acoplamientos de la segunda.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>En esos casos la recomendación responsable es comenzar con una estructura modular simple, mantener las reglas de negocio agrupadas y aisladas de los controladores, y evolucionar hacia la separación completa cuando la densidad de reglas lo justifique.</p>
+      <p data-reveal>La siguiente charla introduce la arquitectura hexagonal o <em>Ports &amp; Adapters</em> y relaciona su estructura con testabilidad, mantenibilidad y comprensión del código. Se incorpora como apoyo a la comparación desarrollada en este subtema; la explicación de <em>Clean Architecture</em> y la regla de dependencia se mantiene en el contenido.</p>
+
+      <!-- Video (catálogo) · YouTube, enlace del Word. «Leyenda:» no se muestra; sin «Video N.». -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://www.youtube.com/embed/vKbVrsMnhDc" title="dotGo 2019 – Kat Zień: Achieving maintainability with hexagonal architecture" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> dotconferences. (2019, 16 de abril). <em>dotGo 2019 – Kat Zień: Achieving maintainability with hexagonal architecture</em> [video]. YouTube.
+        </figcaption>
+      </figure>
+
+      <p data-reveal><strong>Alternativa textual en español. </strong>En arquitectura hexagonal, el núcleo define contratos de entrada y salida; los adaptadores conectan esos contratos con usuarios, persistencia y servicios externos. En Andes Travel, cambiar el proveedor del OSE debe afectar principalmente su adaptador, mientras el caso de uso conserva un contrato de emisión expresado en términos del negocio. La llamada en ejecución puede salir del núcleo, aunque el adaptador dependa de su interfaz en el código.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo): «Para reflexionar», dorado. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--reflexion">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:comment-question-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para reflexionar</strong></h4>
+            <p>Ante Andes Travel, ¿qué parte del sistema debería quedar protegida en el núcleo y qué adaptadores cambiarían si se sustituyera un canal externo? Responda identificando qué contrato permanece y qué traducción cambia.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Los puertos y adaptadores no son un dibujo ornamental: expresan fronteras y protegen las reglas de negocio frente a detalles externos. La coherencia se comprueba revisando la dirección de las dependencias y la facilidad para sustituir adaptadores.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 6. -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 6</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Comparación entre Hexagonal Architecture y Clean Architecture para efectos de diseño</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong>Aspecto</strong></th><th><strong>Hexagonal (puertos y adaptadores)</strong></th><th><strong><em>Clean Architecture</em></strong></th></tr></thead>
+          <tbody>
+            <tr><td>Origen</td><td>Cockburn (2005)</td><td>Martin (2018), integrando Hexagonal y <em>Onion</em></td></tr>
+            <tr><td>Metáfora organizadora</td><td>Núcleo con puertos de entrada y salida</td><td>Círculos concéntricos por nivel de política</td></tr>
+            <tr><td>Regla central</td><td>La aplicación se comunica solo por puertos; los adaptadores dependen de ella</td><td>Las dependencias del código apuntan solo hacia adentro</td></tr>
+            <tr><td>Énfasis principal</td><td>Sustituibilidad de tecnologías y testabilidad por simetría</td><td>Separación de políticas por nivel de abstracción</td></tr>
+            <tr><td>Vocabulario típico</td><td>Puerto, adaptador, actor primario, actor secundario</td><td>Entidad, caso de uso, adaptador de interfaz, marco</td></tr>
+            <tr><td>Riesgo de mala aplicación</td><td>Llamar puerto a cualquier interfaz técnica</td><td>Crear cuatro capas sin invertir ninguna dependencia</td></tr>
+            <tr><td>Ajuste al caso Andes Travel</td><td>Muy alto: múltiples canales de entrada y múltiples integraciones externas</td><td>Muy alto: reglas tributarias y comerciales de distinto nivel de estabilidad</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Ambas alternativas son admitidas por el sílabo de la asignatura; lo que se evalúa no es cuál se elige, sino la coherencia interna con que se aplica.</p>
+        <p class="ova-apa-tabla__nota"><strong>Fuente:</strong> elaboración propia a partir de Cockburn (2005), Martin (2018) y Richards y Ford (2020).</p>
+      </figure>
+
+      <!-- DISEÑO: «Error frecuente» no trae rótulo de componente: va como subtítulo con su párrafo, no como recuadro
+           (precedente de gov-u02-sub). P759 literal: «reportó al inicio de esta unidad» remite a un diagnóstico que la
+           introducción no trae (ERRORES-ORIGEN F1, Corregir, no bloquea). -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Error frecuente</strong></h4>
+      <p data-reveal>En la implementación de arquitecturas limpias es frecuente encontrar el dominio anémico con lógica desplazada al servicio: entidades reducidas a estructuras de datos con métodos de acceso, y toda la regla de negocio concentrada en clases de servicio que manipulan esas estructuras desde afuera. Ocurre casi siempre por inercia de las herramientas de mapeo objeto-relacional, que empujan a modelar primero la tabla y luego la clase. La consecuencia es que la regla invariante deja de estar protegida: cualquier servicio puede construir una reserva en estado inconsistente, y la validación termina duplicada en varios lugares —exactamente el síntoma que el jefe de desarrollo de Andes Travel reportó al inicio de esta unidad. Se detecta revisando si las entidades tienen comportamiento propio y si es posible construirlas en un estado inválido. Se corrige moviendo las invariantes al constructor y a los métodos de la entidad, dejando en los servicios de aplicación únicamente la orquestación: obtener, invocar, persistir, publicar.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo). Solo su primer párrafo va dentro; el caso que sigue va fuera, como en
+           el Word. EDITORIAL · el icono. -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:pencil-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Póngase a prueba</strong></h4>
+            <p>Aplique la regla de dependencia y los principios SOLID para decidir dónde ubicar una responsabilidad en Andes Travel. Esta práctica es formativa y no forma parte de ninguna actividad calificada.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>La normativa tributaria exige que el comprobante electrónico se envíe en un plazo determinado y que, si el Operador de Servicios Electrónicos no responde, el emisor conserve el documento y lo reenvíe. El equipo discute tres alternativas: (a) implementar la política de reintento dentro del caso de uso «Emitir comprobante»; (b) implementarla dentro del adaptador ClienteOSE; (c) implementarla en un componente intermedio que el caso de uso invoque a través de un puerto. Decida cuál elige y justifíquela respondiendo:</p>
+
+      <!-- Lista numerada básica (catálogo) -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>¿La política de reintento es una regla de negocio o un detalle técnico?</li>
+        <li>¿Qué ocurre con la trazabilidad del requisito REQ-FAC-012 en cada alternativa?</li>
+        <li>¿Cuál de ellas permite probar la regla de plazo sin red?</li>
+        <li>¿Qué cambia si el negocio decide notificar a Contabilidad tras tres intentos fallidos?</li>
+      </ol>
+
+      <p data-reveal>Registre su decisión con el formato «contexto, decisión, consecuencias»; en el tema siguiente conocerá que ese formato tiene nombre propio y una función precisa en la ingeniería de <em>software</em>.</p>
+      <p data-reveal><strong>Ejercicio desarrollado.</strong> Este ejercicio lleva los principios de diseño a la estructura de sistema. Usted practicará cómo ubicar reglas de negocio, casos de uso, puertos y adaptadores, y cómo verificar que la dependencia del código fuente permanece dirigida hacia las políticas del sistema.</p>
+
+      <!-- Slider de pasos (catálogo), mismo aspecto que el de 2.1. Pasos 4 y 5 literales: repiten «ClienteOSE implementa el
+           puerto en infraestructura y realiza (la) traducción y (la) comunicación» (ERRORES-ORIGEN F3, Corregir, no bloquea). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Ubique responsabilidades y dependencias en <em>Clean</em> o Hexagonal</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada botón numerado para conocer su información.</p>
+      <div class="ova-tabs ova-tabs--pasos" data-reveal>
+        <p class="ova-tabs__situacion"><strong>Situación:</strong> Andes Travel debe emitir comprobantes electrónicos, pero el proveedor externo puede cambiar y la operación debe conservar la capacidad de probar las reglas de negocio sin depender de la red. El equipo propone colocar las llamadas al OSE directamente dentro del caso de uso.</p>
+        <div class="ova-tabs__marco">
+          <div class="ova-tabs__nav">
+            <button class="ova-tabs__btn is-active"><span class="ova-tabs__num">1</span><span>Separe núcleo y detalle</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">2</span><span>Seleccione la arquitectura</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">3</span><span>Defina el puerto</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">4</span><span>Ubique el adaptador</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">5</span><span>Explique las dependencias</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">6</span><span>Defina una comprobación</span></button>
+          </div>
+          <div class="ova-tabs__panels">
+            <div class="ova-tabs__panel is-active"><div class="ova-tabs__media"><div>
+              <h4><strong>Separe núcleo y detalle</strong></h4>
+              <p>Identifique qué parte de la responsabilidad pertenece al núcleo de negocio y cuál al detalle externo: el caso de uso coordina la emisión; la comunicación con el proveedor es un detalle externo.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Seleccione la arquitectura</strong></h4>
+              <p>En una propuesta hexagonal, el caso de uso utiliza un puerto definido en el núcleo de aplicación. Una organización <em>Clean</em> es aceptable si conserva la misma independencia y justifica sus responsabilidades.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Defina el puerto</strong></h4>
+              <p>El puerto EnvioDeComprobantes recibe un comprobante del modelo interno y devuelve un resultado de negocio; no expone XML ni tipos del proveedor.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Ubique el adaptador</strong></h4>
+              <p>ClienteOSE implementa el puerto en infraestructura y realiza la traducción y la comunicación con el proveedor.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Explique las dependencias</strong></h4>
+              <p>ClienteOSE implementa el puerto en infraestructura y realiza traducción y comunicación. En ejecución el caso de uso solicita el envío; en el código el adaptador depende del contrato del núcleo.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Defina una comprobación</strong></h4>
+              <p>Pruebe el caso de uso con un adaptador doble y compruebe que los módulos del núcleo no importen ClienteOSE ni su biblioteca de transporte.</p>
+            </div></div></div>
+          </div>
+          <div class="ova-tabs__pie">
+            <span class="ova-tabs__cuenta" aria-live="polite"></span>
+            <div class="ova-tabs__flechas">
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="-1" aria-label="Paso anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="1" aria-label="Paso siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación. </strong>La estructura mantiene las reglas de negocio independientes del proveedor; el puerto no expone tecnología; el adaptador concentra la traducción; la dirección de las dependencias es coherente con la arquitectura adoptada y existe una forma objetiva de detectar incumplimientos.</p>
+      <p data-reveal>Usted ya sabe estructurar. Falta la parte que convierte esa estructura en una decisión defendible: cómo se deriva desde los requisitos y cómo se sostiene con criterios de calidad verificables. Ese es el contenido del último tema de la unidad.</p>
+
+      <!-- Clasificar (catálogo): va después del párrafo puente al tema 3, en el orden del Word. Las zonas llevan el nombre
+           literal de cada categoría. EDITORIAL · los iconos de las zonas. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Hexagonal o Clean Architecture</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Lleve cada elemento a la categoría que le corresponde.</p>
+      <div class="ova-dnd" data-reveal>
+        <div class="ova-dnd__bank">
+          <div class="ova-dnd__bank-title">Banco</div>
+          <button type="button" class="ova-dnd__item" data-ova-correct="hexagonal">Cockburn (2005)</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="clean">Martin (2018), integrando Hexagonal y Onion</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="hexagonal">Núcleo con puertos de entrada y salida</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="clean">Círculos concéntricos por nivel de política</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="hexagonal">Sustituibilidad de tecnologías y testabilidad por simetría</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="clean">Separación de políticas por nivel de abstracción</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="hexagonal">Puerto, adaptador, actor primario, actor secundario</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="clean">Entidad, caso de uso, adaptador de interfaz, marco</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="hexagonal">Llamar puerto a cualquier interfaz técnica</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="clean">Crear cuatro capas sin invertir ninguna dependencia</button>
+        </div>
+        <div class="ova-dnd__zones">
+          <div class="ova-dnd__zone" data-ova-target="hexagonal"><h4><button type="button" class="ova-dnd__target"><iconify-icon icon="mdi:hexagon-outline" style="color:var(--c-acento);"></iconify-icon> <strong>Hexagonal (puertos y adaptadores)</strong></button></h4><div class="ova-dnd__items"></div></div>
+          <div class="ova-dnd__zone" data-ova-target="clean"><h4><button type="button" class="ova-dnd__target"><iconify-icon icon="mdi:circle-double" style="color:var(--c-info);"></iconify-icon> <strong>Clean Architecture</strong></button></h4><div class="ova-dnd__items"></div></div>
+        </div>
+      </div>
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/gov-u01-irp · tema2). No toca el motor ni la piel.
+
+     DISEÑO · Foto decorativa tal como llegó del diseñador (03_img), que ya trae su marco: sin la mordida con sol, la
+     estrella ni los cuadros de la piel, y sin recortarla a franja (la variante de gov-u01-dcc, aprobada por el
+     arquitecto el 2026-11-22). */
+  .ova-foto-ancha--tal-cual::before,
+  .ova-foto-ancha--tal-cual::after { content: none; }
+  .ova-foto-ancha--tal-cual img {
+    height: auto; max-height: none;
+    object-fit: contain;
+    border-radius: 0;
+  }
+
+  /* Celular · los globos de 01_inf son largos (32 a 55 palabras): la caja crece mientras uno está abierto hacia abajo
+     (la regla de gov-u01-dcc, KIT-022 #3). */
+  @media (max-width: 720px) {
+    .ova-hotspots--crece:has(.ova-hotspot.is-open:not(.is-arriba)) { padding-bottom: 290px !important; }
+  }
+
+  /* Figuras del diseñador en celular: en vez de encogerse hasta no leerse, conservan 720 px y se deslizan dentro de su
+     caja, como los puntos interactivos (arquitecto, 2026-11-23; hasta la lupa de KIT-022 #4). */
+  @media (max-width: 720px) {
+    .ova-figura--desliza .ova-figura__hero { overflow-x: auto; }
+    .ova-figura--desliza .ova-figura__hero img { width: 720px; min-width: 720px; max-width: none; height: auto; }
+  }
+
+  /* Nota y Fuente de las tablas y de la Figura 1 sin cursiva (pedido del cliente, 2026-11-23; el Word no las trae en
+     cursiva) hasta KIT-022 #9. */
+  .ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+  .ova-figura__nota { margin: 8px 0 0; font-style: normal; }
+  /* Revisión del diagramador (aprobada por el arquitecto, 2026-11-26):
+     a. Globos de 01_inf también en escritorio: la caja crece mientras uno está abierto hacia abajo, para que no tape
+        el párrafo siguiente (hasta 229 px medidos con el punto 6). */
+  @media (min-width: 721px) {
+    .ova-hotspots--crece:has(.ova-hotspot.is-open:not(.is-arriba)) { padding-bottom: 240px !important; }
+  }
+  /* b. Escalonado «Los cuatro niveles…»: pasos en una columna también en escritorio (densidad 3/4/7/2 líneas en 2×2). */
+  .ova-ciclo--escalonado .ova-ciclo__pasos { grid-template-columns: 1fr; }
+  /* c. Foto pendiente en las tarjetas: el rótulo del hueco va arriba, sin empujar el marco sobre el título. */
+  .ova-tarjetas--foto > .ova-tarjeta > .ova-pendiente[data-ova-hueco] { position: relative; padding-top: 64px; }
+  .ova-tarjetas--foto > .ova-tarjeta > .ova-pendiente[data-ova-hueco]::before { position: absolute; top: 10px; left: 12px; right: 12px; margin: 0; }
+  /* Lupa de la ilustración colgada de la esquina en el celular, igual que en tema1 e introduccion (arquitecto, 2026-11-27 y 2026-11-28). Candidata a la piel de Andina por REQ. */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
+</style>

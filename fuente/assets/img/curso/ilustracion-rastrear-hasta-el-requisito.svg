@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"
+     aria-label="A la izquierda, una hoja con una lista de cinco requisitos; uno de ellos está resaltado en amarillo. A la derecha, un tablero con el diseño de un sistema: cinco cajas unidas por líneas. Una persona señala el tablero y, desde la caja del centro, una línea punteada cruza hasta la hoja y termina en el requisito amarillo.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · gov-u01-irp · introducción (cuerpo, después del tercer párrafo)
+       Concepto (DI, «Introducción», tercer párrafo: «La unidad 1 se concentra…»): «un diseño arquitectónico coherente
+       en el que cada decisión estructural pueda rastrearse hasta el requisito que la justifica».
+       La hoja: «una especificación de requisitos trazable». El tablero: «un diseño arquitectónico coherente».
+       Las cajas son esquemáticas: no dibuja Clean Architecture ni Hexagonal por dentro, ni el «reto de apertura»
+       ni Andes Travel (ERROR DE ORIGEN F1). Guion en insumos/ILUSTRACIONES.md.
+       Único amarillo: el requisito al que llega la línea. Sin texto. -->
+  <defs>
+    <linearGradient id="ilu-rastrear-requisito-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-rastrear-requisito-corte"><rect width="1200" height="400" rx="18"/></clipPath>
+    <filter id="ilu-rastrear-requisito-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-rastrear-requisito-corte)">
+    <rect width="1200" height="400" fill="url(#ilu-rastrear-requisito-fondo)"/>
+    <circle cx="560" cy="190" r="230" fill="#FFFFFF" opacity=".45"/>
+
+    <!-- ══ La especificación de requisitos: una hoja con cinco renglones ══ -->
+    <rect x="110" y="40" width="300" height="320" rx="12" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-rastrear-requisito-sombra)"/>
+    <rect x="134" y="64" width="130" height="12" rx="6" fill="#00417B"/>
+    <g fill="#E8EDF5">
+      <rect x="128" y="98"  width="264" height="40" rx="8"/>
+      <rect x="128" y="148" width="264" height="40" rx="8"/>
+      <rect x="128" y="248" width="264" height="40" rx="8"/>
+      <rect x="128" y="298" width="264" height="40" rx="8"/>
+    </g>
+    <g fill="#3A93D0">
+      <circle cx="150" cy="118" r="7"/>
+      <circle cx="150" cy="168" r="7"/>
+      <circle cx="150" cy="268" r="7"/>
+      <circle cx="150" cy="318" r="7"/>
+    </g>
+    <g fill="#00417B" opacity=".4">
+      <rect x="170" y="113" width="170" height="10" rx="5"/>
+      <rect x="170" y="163" width="130" height="10" rx="5"/>
+      <rect x="170" y="263" width="150" height="10" rx="5"/>
+      <rect x="170" y="313" width="190" height="10" rx="5"/>
+    </g>
+    <!-- el requisito que justifica la decisión: ÚNICO AMARILLO -->
+    <rect x="124" y="196" width="272" height="44" rx="8" fill="#F0B443"/>
+    <g fill="#132B41" opacity=".55">
+      <circle cx="150" cy="218" r="7"/>
+      <rect x="170" y="213" width="180" height="10" rx="5"/>
+    </g>
+
+    <!-- ══ El diseño arquitectónico: un tablero con cajas y líneas ══ -->
+    <rect x="600" y="40" width="400" height="320" rx="12" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-rastrear-requisito-sombra)"/>
+    <g fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round">
+      <line x1="704" y1="120" x2="766" y2="172"/>
+      <line x1="896" y1="120" x2="834" y2="172"/>
+      <line x1="766" y1="228" x2="704" y2="280"/>
+      <line x1="834" y1="228" x2="896" y2="280"/>
+    </g>
+    <g fill="#E8EDF5" stroke="#00417B" stroke-width="3">
+      <rect x="628" y="70"  width="104" height="50" rx="8"/>
+      <rect x="868" y="70"  width="104" height="50" rx="8"/>
+      <rect x="628" y="280" width="104" height="50" rx="8"/>
+      <rect x="868" y="280" width="104" height="50" rx="8"/>
+    </g>
+    <!-- la decisión estructural que se rastrea -->
+    <rect x="748" y="172" width="104" height="56" rx="8" fill="#3A93D0"/>
+
+    <!-- ══ La línea que rastrea: de la decisión al requisito ══ -->
+    <path d="M740 200C640 200 560 218 440 218" fill="none" stroke="#00417B" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 11"/>
+    <circle cx="748" cy="200" r="9" fill="#00417B"/>
+    <path d="M436 205L418 218L436 231" fill="none" stroke="#00417B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- ══ Quien explica la decisión, señalando el tablero ══ -->
+    <circle cx="1090" cy="206" r="24" fill="#FFFFFF" stroke="#1C4578" stroke-width="6"/>
+    <path d="M1066 204A24 24 0 0 1 1112 192Q1096 200 1066 204Z" fill="#1C4578"/>
+    <path d="M1054 400V270Q1054 236 1090 236Q1126 236 1126 270V400Z" fill="#1C4578"/>
+    <path d="M1064 262L1014 218" stroke="#1C4578" stroke-width="13" stroke-linecap="round"/>
+  </g>
+</svg>

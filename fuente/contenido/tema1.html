@@ -1,0 +1,689 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Eyebrow: el numeral del tema; título: el del DI (P50), con el numeral en el eyebrow (INSTITUCION §2).
+             Sin lead: este DI no trae propósito del tema; el primer párrafo va como cuerpo (arquitecto, 2026-11-25). -->
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Ingeniería de requisitos avanzada</h1>
+      </header>
+
+      <!-- P51 literal. ERROR DE ORIGEN F1 (Corregir, no bloquea): remite a un «reto de apertura» que ni la introducción
+           ni «¿Qué va a lograr en esta unidad?» traen (ERRORES-ORIGEN-2026-11-25). -->
+      <p data-reveal>Conviene empezar por donde comienza siempre un proyecto que sale bien: por entender qué debe hacer el sistema, para quién y bajo qué condiciones. Se retoma aquí el reto de apertura. El operador turístico que lo contrató ―denominado aquí <strong>Andes Travel Perú S.A.C.</strong>, un caso simulado construido a partir de condiciones habituales del sector y de normativa pública, sin datos reales identificables― tiene un problema que usted reconocerá: nadie discute lo que el sistema debe hacer, todos discuten cómo hacerlo. Esa inversión del orden es la causa raíz de la mayoría de arquitecturas que envejecen mal. A lo largo de este tema usted recorrerá el camino inverso: primero las necesidades, luego los requisitos, luego la trazabilidad y recién entonces, en los temas siguientes, la estructura.</p>
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-todos-discuten-como.svg" alt="Cuatro personas de pie tras una mesa larga discuten frente a un tablero con un diagrama de cajas y flechas: dos lo señalan y las otras dos proponen en sus globos otro orden de las cajas, y en el tablero hay una flecha tachada y otra redibujada. En el extremo derecho de la mesa, lejos de todas y sin que nadie la mire, queda una hoja amarilla con tres renglones." />
+        <figcaption>Todos discuten frente al tablero cómo hacer el sistema; la hoja de lo que debe hacer, para quién y bajo qué condiciones, queda sola en un extremo de la mesa.</figcaption>
+      </figure>
+      <p data-reveal>Conviene fijar el vocabulario desde el inicio, porque en la práctica se usa con ligereza y esa ligereza cuesta dinero. La <strong>ingeniería de requisitos</strong> es, según la norma internacional que rige la materia, una función interdisciplinaria que media entre el dominio del adquiriente y el del proveedor para establecer y mantener los requisitos que debe cumplir el sistema, el <em>software</em> o el servicio de interés; comprende descubrir, elicitar, desarrollar, analizar, verificar, validar, comunicar, documentar y gestionar requisitos (ISO/IEC/IEEE, 2018).</p>
+
+      <!-- Banner · fondo oscuro (catálogo); la parte en negrilla del Word es la que se enciende -->
+      <div class="ova-banner" data-reveal>
+        <p class="ova-banner__frase">La definición no habla de «levantar» requisitos, como si estuvieran tirados en el piso esperando a ser recogidos: habla de <strong>mediar, desarrollar y mantener</strong>.</p>
+      </div>
+
+      <p data-reveal>Esa diferencia no es retórica: supone que buena parte de los requisitos no existe todavía cuando usted llega, y que su trabajo consiste en construirlos con los interesados, no en transcribirlos.</p>
+      <p data-reveal>Conviene distinguir tres niveles que la norma separa con claridad y que en la práctica se confunden a diario.</p>
+
+      <!-- Tarjetas conectadas - clara (catálogo): «Tarjeta N» no se muestra. Iconos de la Nota del Word
+           (grupo de personas, documento con marca de verificación, engranaje). EDITORIAL · el icono mdi concreto. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres niveles que no deben confundirse</strong></h3>
+      <div class="ova-tarjetas ova-tarjetas--conectadas ova-tarjetas--claras" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:account-group-outline"></iconify-icon></div>
+            <h4><strong>Necesidad del interesado</strong></h4>
+            <p>Expresa un problema, una oportunidad o una expectativa en el lenguaje del negocio («necesitamos vender a través de agencias aliadas sin perder el control de la tarifa»).</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:file-document-check-outline"></iconify-icon></div>
+            <h4><strong>Requisito</strong></h4>
+            <p>Declaración que expresa una capacidad o condición que el sistema debe cumplir, redactada de forma verificable («el sistema debe registrar la venta de una agencia aliada aplicando la tarifa vigente del contrato asociado a esa agencia en la fecha de la reserva»).</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:cog-outline"></iconify-icon></div>
+            <h4><strong>Solución</strong></h4>
+            <p>Mecanismo elegido para satisfacer el requisito («un servicio de tarificación con una estrategia por canal de venta»).</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>El error que más daño hace consiste en saltar del primer nivel al tercero, omitiendo el segundo: se documenta la solución, se pierde la razón que la motivó y, cuando la solución envejece, nadie sabe si puede cambiarse.</p>
+      <p data-reveal>La norma organiza el trabajo en tres procesos: análisis del negocio o de la misión, definición de necesidades y requisitos de los interesados, y definición de requisitos del sistema o del <em>software</em> (ISO/IEC/IEEE, 2018). Para Andes Travel, el primero identificaría que la organización pierde margen por descuadres entre tarifas pactadas y aplicadas; el segundo capturaría lo que esperan gerencia comercial, <em>counter</em>, contabilidad y agencias; el tercero produciría enunciados verificables sobre tarificación, emisión de comprobantes y control de cupos.</p>
+
+      <section class="ua-seccion" id="tema1-1" data-reveal>
+        <h2 class="ua-seccion__titulo">1.1 Elicitación y modelado de requisitos</h2>
+      </section>
+
+      <p data-reveal>La <strong>elicitación</strong> es el conjunto de actividades mediante las cuales se descubre y hace explícito el conocimiento que los interesados poseen, muchas veces de manera tácita, sobre el problema y sobre el comportamiento esperado del sistema. El término técnico importa: no se dice «recolección» porque el conocimiento relevante casi nunca está formulado. Un jefe de <em>counter</em> sabe perfectamente cuándo conviene sobrevender un <em>tour</em>, pero no sabe que sabe; no lo escribirá en un formulario ni lo dirá si usted pregunta «¿qué requisitos tiene?». Lo dirá si usted lo acompaña mientras trabaja o si le pide que narre la última vez que tuvo que resolver un conflicto de cupos.</p>
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-no-sabe-que-sabe.svg" alt="Dos escenas en el mostrador de una agencia de viajes. En la primera, el jefe de counter está quieto detrás del mostrador frente a un formulario en blanco que le entrega un analista. En la segunda, el mismo analista está a su lado mientras él trabaja: en el tablero de cupos de un tour, con seis plazas ocupadas, el jefe coloca un boleto amarillo de más, fuera del tablero, y el analista lo anota en su cuaderno." />
+        <figcaption>Ante el formulario, el jefe de <em>counter</em> no escribe nada; acompañándolo mientras trabaja, aparece lo que sabe: cuándo conviene sobrevender un <em>tour</em>.</figcaption>
+      </figure>
+      <p data-reveal>Las técnicas disponibles no son intercambiables. Cada una es eficaz para un tipo distinto de conocimiento y cada una tiene un costo y un sesgo característico. La decisión de qué técnica emplear es la primera decisión técnica del proyecto y merece justificarse.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 1 con Nota y Fuente; sin cursiva en Nota y Fuente (ova:extras, al final) -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 1</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Técnicas de elicitación, conocimiento que revelan y criterios de selección</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Técnica</strong></th><th><strong>Conocimiento que revela mejor</strong></th><th><strong>Cuándo conviene</strong></th><th><strong>Sesgo o costo principal</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Entrevista semiestructurada</td><td>Objetivos, criterios de decisión, excepciones y prioridades individuales</td><td>Al inicio, con interesados clave y con perfiles decisores</td><td>El entrevistado racionaliza; declara lo que cree que hace, no lo que hace</td></tr>
+            <tr><td>Taller facilitado</td><td>Reglas compartidas, conflictos entre áreas, acuerdos de prioridad</td><td>Cuando hay visiones en disputa que deben resolverse con testigos</td><td>Domina quien tiene más jerarquía o más elocuencia</td></tr>
+            <tr><td>Observación directa</td><td>Conocimiento tácito, atajos, trabajo real frente a trabajo prescrito</td><td>En procesos operativos con alta presión de tiempo</td><td>Alto costo de tiempo; efecto del observador</td></tr>
+            <tr><td>Análisis documental y normativo</td><td>Restricciones obligatorias, formatos, plazos, estructuras de datos</td><td>Cuando existen normas, contratos o esquemas de intercambio</td><td>Documentos desactualizados; se confunde lo vigente con lo derogado</td></tr>
+            <tr><td>Análisis de datos operativos y <em>logs</em></td><td>Volúmenes reales, picos, tasas de error, comportamientos no declarados</td><td>Para requisitos no funcionales y para dimensionar la demanda</td><td>Requiere acceso y anonimización; los datos describen el pasado</td></tr>
+            <tr><td>Prototipo o maqueta</td><td>Reacciones ante un comportamiento concreto; supuestos ocultos</td><td>Cuando el interesado no logra expresar lo que espera en abstracto</td><td>El prototipo se confunde con compromiso de alcance</td></tr>
+            <tr><td>Arqueología del sistema heredado</td><td>Reglas de negocio embebidas en el código y en la base de datos</td><td>En modernizaciones de sistemas antiguos sin documentación</td><td>Se toma como requisito lo que solo era un defecto tolerado</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Los sesgos indicados corresponden a riesgos habituales en proyectos de modernización del sector servicios; deben mitigarse combinando al menos dos técnicas por cada grupo de interesados.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de ISO/IEC/IEEE (2018) y Washizaki (2024).</p>
+      </figure>
+
+      <p data-reveal><strong>Buena práctica.</strong> Triangule siempre que el requisito tenga consecuencias arquitectónicas o económicas. Si un gerente declara que el sistema debe soportar «unas mil reservas diarias», no lo escriba como requisito; pida los datos del último año, calcule el pico real por hora en temporada alta y contraste ese número con la declaración.</p>
+      <p data-reveal>En el caso de Andes Travel, la diferencia entre el promedio declarado y el pico observado fue de un factor cercano a seis: un dato que cambia por completo la decisión sobre el mecanismo de reserva de cupos.</p>
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-pico-observado.svg" alt="A la izquierda, un gerente habla y en su globo aparece una sola barra baja: el promedio que declara. Una línea punteada lleva esa altura hasta la pantalla de la derecha, donde un gráfico de barras muestra los datos del año: casi todas las barras rondan la línea, pero una, amarilla, sube cerca de seis veces más alto." />
+        <figcaption>Lo que declara la gerencia frente a los datos del último año: el pico observado es cerca de seis veces el promedio declarado.</figcaption>
+      </figure>
+      <p data-reveal>Conviene además bajar del catálogo al procedimiento, porque la diferencia entre una entrevista que produce requisitos y otra que produce anécdotas está en la preparación.</p>
+
+      <!-- Acordeón numerado (catálogo): «Paso N» no se muestra; el número lo pone el componente. Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Los cuatro momentos de una entrevista bien conducida</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Despliegue cada paso para conocer su contenido.</p>
+      <div class="ova-acordeon ova-acordeon--numerado" data-reveal>
+        <div class="ova-acordeon__item is-open">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">1</span> <strong>Preparación</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Usted revisa la documentación, formula hipótesis y prepara un guion de preguntas abiertas que sirve para no olvidar lo esencial cuando la conversación se desvíe.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">2</span> <strong>Apertura</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Declara el propósito, el tiempo disponible y qué se hará con la información.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">3</span> <strong>Desarrollo</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Alterna preguntas de exploración («cuénteme cómo hacen hoy para asignar un cupo») con preguntas de concreción («la última vez que ocurrió, ¿qué hicieron exactamente?») y de contraste («¿en qué casos no aplicaría esa regla?»). Evite proponer soluciones: en cuanto usted propone una, el entrevistado deja de describir su problema y empieza a opinar sobre su idea.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">4</span> <strong>Cierre</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Sintetiza lo entendido en voz alta y pide corrección.</p></div></div>
+        </div>
+      </div>
+
+      <!-- Foto decorativa (catálogo) · 02_img del diseñador, sin pie (el Word no trae «Pie:»). DISEÑO: la foto ya viene
+           enmarcada por el diseñador (esquinas redondeadas y un sol en la esquina): va tal como llegó, con la variante
+           «tal cual» de gov-u01-dcc (ova:extras, al final). Texto alternativo literal de Accesibilidad_imagenes.docx.
+           ERROR DE ORIGEN F5 (Corregir, no bloquea): ese texto describe otra foto (escritorio de madera, cuadernos);
+           se cambia cuando llegue el corregido (arquitecto, 2026-11-25). -->
+      <figure class="ova-foto-ancha ova-foto-ancha--tal-cual" data-reveal>
+        <img src="assets/img/curso/02_img_arquitecturaeingenieriadesoftware.webp"
+             alt="Espacio de trabajo de programación con una computadora portátil que contiene código en su pantalla, varios cuadernos apilados sobre un escritorio de madera, un monitor y unas gafas." />
+      </figure>
+
+      <p data-reveal>Registre siempre la fuente y la fecha de cada afirmación: en Andes Travel, gerencia comercial sostiene que los descuentos se autorizan solo por escrito mientras <em>counter</em> describe autorizaciones telefónicas, y esa brecha entre trabajo prescrito y trabajo real es, casi siempre, un requisito.</p>
+      <p data-reveal>Es importante considerar que el interesado más influyente no siempre es el más informado, y confundir ambos roles produce requisitos que nadie podrá cumplir. Antes de elicitar, elabore un mapa de interesados que distinga tres dimensiones.</p>
+
+      <!-- Carrusel (catálogo) · DESVIACIÓN DEL DI: el Word rotula «Slide» (decisión del arquitecto, 2026-11-28).
+           El Word no vincula imagen para ningún slide (ERRORES-ORIGEN P3) y el Slide pide una foto por pantalla;
+           como Carrusel, las tres van en tarjeta con icono y salen los tres huecos de foto. Título, llamado
+           («Instrucción:») y textos literales del Word; «Slide N» no se muestra. Dos tarjetas por vista
+           (data-ova-visibles="2") para que las flechas que nombra el llamado existan también en escritorio.
+           EDITORIAL · los iconos, decorativos. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres dimensiones del mapa de interesados</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Avance por cada apartado con los botones anterior o siguiente, para conocer el contenido.</p>
+      <div class="ova-carrusel ova-carrusel--tarjetas" data-ova-visibles="2" data-reveal>
+        <div class="ova-carrusel__track-wrap"><div class="ova-carrusel__track">
+          <div class="ova-carrusel__slide"><iconify-icon icon="mdi:account-tie-outline"></iconify-icon><h4><strong>Quién decide</strong></h4><p>Tiene autoridad sobre el alcance y el presupuesto del proyecto. En Andes Travel, la gerencia comercial.</p></div>
+          <div class="ova-carrusel__slide"><iconify-icon icon="mdi:account-cog-outline"></iconify-icon><h4><strong>Quién opera</strong></h4><p>Conoce el trabajo real, con sus atajos y excepciones. En Andes Travel, el personal de <em>counter</em>, la contabilidad y las agencias.</p></div>
+          <div class="ova-carrusel__slide"><iconify-icon icon="mdi:shield-lock-outline"></iconify-icon><h4><strong>Quién restringe</strong></h4><p>Impone condiciones no negociables, como un regulador, un contrato o una plataforma de terceros. Su omisión es la causa más frecuente de rediseños tardíos, porque las restricciones normativas aparecen cuando el diseño ya está construido.</p></div>
+        </div></div>
+        <div class="ova-carrusel__nav"><div class="ova-carrusel__dots"></div><div class="ova-carrusel__arrows"><button class="ova-carrusel__arrow" data-ova-carrusel-prev aria-label="Anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button><button class="ova-carrusel__arrow" data-ova-carrusel-next aria-label="Siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button></div></div>
+      </div>
+
+      <p data-reveal>En Andes Travel, ese mapa incluye actores que no son personas. La Superintendencia Nacional de Aduanas y de Administración Tributaria (SUNAT) impone la estructura del comprobante de pago electrónico y los plazos de envío; el Operador de Servicios Electrónicos (OSE) contratado impone su interfaz y sus ventanas de disponibilidad; la Autoridad Nacional de Protección de Datos Personales impone obligaciones sobre el tratamiento de los datos de los pasajeros. Ninguno de ellos asistirá a un taller, pero todos generan requisitos de cumplimiento obligatorio. Estos requisitos se elicitan mediante análisis documental de la norma vigente y se verifican contra la fuente oficial, nunca contra un resumen de segunda mano.</p>
+      <p data-reveal>Una vez obtenida la información, el siguiente paso es <strong>modelar</strong>. Aquí conviene despejar un malentendido: el modelo no sirve principalmente para documentar, sirve para descubrir inconsistencias antes de que cuesten caro. Un modelo es una representación deliberadamente incompleta que resalta un aspecto del sistema y oculta los demás; su valor está justamente en lo que omite. Por eso, no existe «el modelo» del sistema, sino un conjunto de modelos complementarios, cada uno con un propósito.</p>
+
+      <!-- Pestañas (catálogo, píldoras): «Pestaña N» no se muestra. Llamado: «Instrucción:» del Word.
+           EDITORIAL · los iconos de las píldoras son decorativos (el Word no los pide). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Cuatro familias de modelos para un sistema como el de Andes Travel</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--pildoras" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><iconify-icon icon="mdi:sitemap-outline"></iconify-icon> <strong>Modelos de proceso</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:account-arrow-right-outline"></iconify-icon> <strong>Comportamiento orientado al uso</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:shape-outline"></iconify-icon> <strong>Modelos conceptuales de dominio</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:speedometer"></iconify-icon> <strong>Escenarios de calidad</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><p>Responden a cómo fluye el trabajo y dónde intervienen los sistemas; sirven para detectar pasos manuales, reprocesos y puntos de falla.</p></div>
+          <div class="ova-tabs__panel"><p>Casos de uso, historias con criterios de aceptación y escenarios. Responden a qué debe hacer el sistema ante un actor concreto y delimitan el alcance funcional.</p></div>
+          <div class="ova-tabs__panel"><p>Diagramas de clases conceptuales y glosarios. Responden a qué conceptos existen y cómo se relacionan, y detectan ambigüedades terminológicas que después se convierten en defectos.</p></div>
+          <div class="ova-tabs__panel"><p>Responden a cómo debe comportarse el sistema ante un estímulo que compromete un atributo no funcional. Se trabajarán en el tema 3, pero conviene saber desde ahora que se elicitan junto con los funcionales y no después.</p></div>
+        </div>
+      </div>
+
+      <p data-reveal>Ninguna de estas familias es reemplazable por las otras. Conviene, además, detenerse en un punto que suele resolverse mal: los casos de uso y las historias de usuario no son formatos rivales.</p>
+
+      <!-- Lista de viñetas (catálogo): la frase inicial en negrilla del Word se conserva -->
+      <ul class="ova-vinetas" data-reveal>
+        <li><strong>Historia de usuario.</strong> Es una unidad de conversación y planificación: expresa un incremento de valor en una frase y delega el detalle a los criterios de aceptación.</li>
+        <li><strong>Caso de uso.</strong> Es una unidad de comportamiento: describe curso normal, cursos alternativos y excepciones.</li>
+      </ul>
+
+      <p data-reveal>Para la emisión de comprobantes de Andes Travel, la historia «como cajero quiero emitir la boleta al cerrar la operación» es insuficiente, porque el comportamiento crítico está en los cursos alternativos: qué ocurre si el OSE no responde, si el documento es rechazado, si el cliente pide factura después de emitida la boleta. Ese detalle, si no se modela, reaparece como incidente en producción.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo; el Word lo escribe con raya larga) · «Para tener en cuenta» (amarillo) -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Al aplicar el modelado, tenga en cuenta una buena práctica que ahorra semanas de discusión: modele primero las excepciones del proceso, no el camino feliz. El curso normal suele ser obvio y consensuado; el desacuerdo, el conocimiento tácito y las reglas de negocio no escritas viven en los cursos alternativos. Una heurística práctica consiste en preguntar, para cada paso del proceso, “¿qué han hecho ustedes la última vez que esto falló?”. La respuesta casi siempre contiene un requisito que nadie había mencionado.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Con la información elicitada y modelada llega el momento de <strong>redactar los requisitos</strong>. Aquí la norma es explícita y útil. ISO/IEC/IEEE 29148:2018 establece las características que debe cumplir un requisito individual ―necesario, apropiado, no ambiguo, completo, singular, factible, verificable, correcto y conforme― y las que debe cumplir el conjunto: completo, consistente, factible, comprensible y validable (ISO/IEC/IEEE, 2018). Conviene traducir esas características a preguntas de control aplicables en una revisión.</p>
+      <p data-reveal><strong>Nota de vigencia (verificación E1, 01/10/2026).</strong> ISO/IEC/IEEE 29148:2018 continúa siendo la edición publicada vigente; ISO indica que fue revisada y confirmada en 2024. Al mismo tiempo, la organización la mantiene en proceso de revisión y muestra ISO/IEC/IEEE DIS 29148 como la siguiente versión en desarrollo. Por ello, en proyectos contractuales o regulatorios conviene comprobar la edición aplicable en la fecha de uso.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 2 -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 2</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Características de un requisito bien formado y pregunta de control asociada</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Característica</strong></th><th><strong>Qué significa en la práctica</strong></th><th><strong>Pregunta de control</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Necesario</td><td>Su eliminación deja una carencia que ningún otro requisito cubre</td><td>Si lo borro, ¿qué necesidad del interesado queda sin atender?</td></tr>
+            <tr><td>Apropiado</td><td>El nivel de detalle corresponde al nivel del documento (interesado, sistema, <em>software</em>)</td><td>¿Estoy especificando una solución en un documento de necesidades?</td></tr>
+            <tr><td>No ambiguo</td><td>Admite una sola interpretación razonable para todos los lectores</td><td>¿Podrían dos ingenieros implementarlo de forma distinta y ambos tener razón?</td></tr>
+            <tr><td>Completo</td><td>No requiere información adicional para ser entendido e implementado</td><td>¿Quedan condiciones, rangos o excepciones sin declarar?</td></tr>
+            <tr><td>Singular</td><td>Expresa una sola capacidad o condición</td><td>¿Contiene «y», «o», «además» uniendo comportamientos separables?</td></tr>
+            <tr><td>Factible</td><td>Puede lograrse con la tecnología, el tiempo y el presupuesto disponibles</td><td>¿Alguien verificó la factibilidad técnica y económica, o se asumió?</td></tr>
+            <tr><td>Verificable</td><td>Existe un método objetivo para determinar su cumplimiento</td><td>¿Con qué prueba, análisis, inspección o demostración lo compruebo?</td></tr>
+            <tr><td>Correcto</td><td>Representa fielmente la necesidad real del interesado</td><td>¿El interesado lo reconoce como propio al leerlo?</td></tr>
+            <tr><td>Conforme</td><td>Sigue la plantilla, el patrón sintáctico y el glosario acordados</td><td>¿Usa los términos del glosario y el patrón de redacción del proyecto?</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Las características del conjunto (completo, consistente, factible, comprensible y validable) se verifican sobre la especificación completa, no requisito por requisito.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de ISO/IEC/IEEE (2018).</p>
+      </figure>
+
+      <p data-reveal>Para lograr esas características, la norma recomienda un patrón sintáctico. Una formulación que funciona bien en castellano técnico es: <strong>[condición o evento disparador] el [sujeto: sistema o componente] debe [acción] [objeto] [restricción o criterio de desempeño]</strong>. Compare dos versiones del mismo requisito en Andes Travel.</p>
+
+      <!-- Comparativo - error y acierto (catálogo; el Word lo escribe con raya larga): el componente pone el color y el signo -->
+      <h3 class="ova-rotulo" data-reveal><strong>El mismo requisito, antes y después de aplicar el patrón</strong></h3>
+      <div class="ova-vs ova-vs--error-acierto" data-reveal>
+        <div class="ova-vs__card">
+          <span class="ova-vs__card-tag"><strong>Versión deficiente</strong></span>
+          <p>«El sistema debe enviar rápidamente las facturas a la SUNAT y ser confiable».</p>
+        </div>
+        <div class="ova-vs__divider">VS</div>
+        <div class="ova-vs__card ova-vs__card--alt">
+          <span class="ova-vs__card-tag"><strong>Versión conforme</strong></span>
+          <p>«REQ-FAC-012. Al confirmarse el pago de una reserva con comprobante de tipo factura, el módulo de facturación debe generar el comprobante en formato XML bajo el estándar UBL 2.1, firmarlo digitalmente y transmitirlo al Operador de Servicios Electrónicos contratado, dentro de la fecha de emisión consignada en el documento o, como máximo, hasta el día calendario siguiente a esa fecha».</p>
+        </div>
+      </div>
+
+      <p data-reveal>La segunda versión es singular, verificable, conforme y trazable a una restricción externa comprobable: la SUNAT establece que el emisor electrónico debe enviar a la SUNAT o al OSE, según corresponda, un ejemplar de la factura y de la nota electrónica vinculada en la fecha de emisión consignada en el documento o incluso hasta el día calendario siguiente (SUNAT, s. f.-a). Note además que la versión conforme separó dos cosas que la deficiente mezclaba: el plazo de envío es un requisito funcional con restricción temporal; «ser confiable» es un atributo de calidad que debe especificarse aparte, mediante un escenario con medida de respuesta.</p>
+      <p data-reveal>Con requisitos candidatos sobre la mesa debe <strong>priorizarlos</strong>, porque ningún proyecto implementa todo. La priorización es una decisión del negocio, informada por el equipo, y combina dos criterios: el valor, entendido como contribución al objetivo declarado, y el riesgo técnico, entendido como la probabilidad de que la implementación revele problemas no anticipados. De ahí una regla útil: atienda temprano lo que es valioso y riesgoso a la vez, porque allí el aprendizaje temprano vale más.</p>
+      <p data-reveal>Los esquemas de clasificación en obligatorio, deseable y opcional funcionan solo con disciplina: <strong>no más de un tercio de los requisitos en la categoría superior</strong>.</p>
+      <p data-reveal>Su patología habitual es que todo termina como obligatorio, lo que equivale a no priorizar; fijar ese tope explícito es una forma de evitarlo. En el caso, esa disciplina produjo una conclusión incómoda para gerencia: el canal de agencias aliadas era valioso, pero de bajo riesgo técnico, mientras que la unificación de las reglas de tarificación era de valor moderado y riesgo alto, porque nadie sabía cuántas variantes existían. El equipo propuso abordar primero la unificación y sostuvo esa recomendación con evidencia: un conteo de las rutas de cálculo halladas en el código y en la base de datos.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Error frecuente» (rosado) -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--error">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:close-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Error frecuente</strong></h4>
+            <p>En la redacción de requisitos es frecuente encontrar el requisito compuesto no verificable: un enunciado que agrupa varias capacidades y termina con un adjetivo evaluativo (“el sistema debe gestionar reservas, emitir comprobantes y generar reportes de forma eficiente y amigable”). Ocurre porque quien redacta transcribe literalmente lo dicho en una reunión, sin descomponer. Sus consecuencias son concretas: no puede estimarse, no puede probarse, no puede rastrearse a un componente y genera disputas contractuales al momento de la aceptación. Se detecta con dos señales: conjunciones que unen verbos de acción distintos y adjetivos sin unidad de medida. Se corrige descomponiendo en requisitos singulares y convirtiendo cada adjetivo en un escenario de atributo de calidad con una medida de respuesta explícita, por ejemplo, tiempo de respuesta en el percentil 95 bajo una carga definida.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etiquetas en línea del Word («Dato con evidencia.», «Criterio de aceptación.»…): párrafo con su negrilla,
+           sin recuadro (arquitecto, 2026-11-25). P197 literal hasta «Lojo et al. (2025).» (nota del informe al autor). -->
+      <p data-reveal><strong>Dato con evidencia.</strong> En un estudio experimental entre sujetos con 120 estudiantes de ingeniería de <em>software</em>, Lojo et al. (2025) compararon el desempeño de quienes construyeron un diseño de aplicación a partir de una entrevista interactiva sostenida con un modelo de lenguaje configurado para representar al cliente, frente a quienes trabajaron con una transcripción preexistente de una entrevista sobre los mismos procesos de negocio. El hallazgo relevante para esta asignatura no es la herramienta, sino el diagnóstico que la motiva: el enfoque instruccional habitual ejercita la extracción de requisitos a partir de un texto, pero no desarrolla la habilidad de entrevistar, que es donde se produce la mayor parte de la pérdida de información en proyectos reales. Trátelo como una recomendación fundada, no como una norma: si su equipo solo analiza documentos, está entrenando media competencia. Lojo et al. (2025).</p>
+      <p data-reveal><strong>Criterio de aceptación.</strong> Un conjunto de requisitos está listo para sostener decisiones de arquitectura solo si cumple estos seis criterios.</p>
+
+      <!-- Lista de viñetas con cuadro (catálogo) -->
+      <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+        <li>Cada requisito tiene un código único y estable.</li>
+        <li>Cumple las nueve características de la Tabla 2 y lo revisó alguien distinto de quien lo redactó.</li>
+        <li>Declara su fuente ―interesado, norma, contrato o dato operativo― con referencia localizable.</li>
+        <li>Indica su método de verificación: prueba, análisis, inspección o demostración.</li>
+        <li>Si su fallo tiene impacto operativo, tiene al menos un atributo de calidad asociado.</li>
+        <li>Sus términos están en el glosario, sin dos nombres para un mismo concepto.</li>
+      </ul>
+
+      <p data-reveal>Si alguno de estos criterios no se cumple, la especificación puede servir para programar, pero no para decidir una arquitectura.</p>
+      <p data-reveal><strong>Ejercicio desarrollado.</strong> Este ejercicio le permite pasar de conocer técnicas de elicitación a decidir cuál combinar en una situación profesional. La atención se centra en identificar qué conocimiento necesita obtener, reconocer los sesgos de cada técnica y transformar la evidencia obtenida en requisitos verificables, sin saltar prematuramente a una solución.</p>
+
+      <!-- Slider de pasos (catálogo): «Paso N:» no se muestra; el número lo pone el componente. Sin imágenes: el texto
+           ocupa todo el ancho (guía del catálogo). Llamado: «Instrucción:» del Word.
+           ERROR DE ORIGEN F2 (Corregir, no bloquea): el paso 4 «Formule dos requisitos» propone uno solo y el paso 5
+           verifica «el primero» y «el segundo»; los dos van literales. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Seleccione una estrategia de elicitación y convierta la evidencia en requisitos</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada botón numerado para conocer su información.</p>
+      <div class="ova-tabs ova-tabs--pasos" data-reveal>
+        <p class="ova-tabs__situacion"><strong>Situación:</strong> En Andes Travel, Gerencia Comercial afirma que las tarifas de agencias están bien definidas, mientras que el equipo de <em>counter</em> sostiene que existen autorizaciones telefónicas y excepciones que no aparecen en los documentos. Además, los registros operativos presentan picos de demanda que no coinciden con el volumen declarado por la gerencia.</p>
+        <div class="ova-tabs__marco">
+          <div class="ova-tabs__nav">
+            <button class="ova-tabs__btn is-active"><span class="ova-tabs__num">1</span><span>Identifique qué contrastar</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">2</span><span>Combine dos técnicas</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">3</span><span>Registre fuente y fecha</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">4</span><span>Formule dos requisitos</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">5</span><span>Defina la verificación</span></button>
+          </div>
+          <div class="ova-tabs__panels">
+            <div class="ova-tabs__panel is-active">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Identifique qué contrastar</strong></h4>
+                  <p>Identifique qué afirmaciones requieren contraste. Aquí, las excepciones que describe <em>counter</em> frente a las condiciones pactadas en los contratos, y el volumen declarado por la gerencia frente a los registros operativos.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Combine dos técnicas</strong></h4>
+                  <p>Seleccione al menos dos técnicas y justifique la combinación según el conocimiento que cada una revela. Contraste las excepciones de <em>counter</em> con los contratos mediante observación y análisis documental, y use una entrevista de cierre para validar lo interpretado: la observación aporta episodios, mientras el documento aporta condiciones pactadas.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Registre fuente y fecha</strong></h4>
+                  <p>Registre para cada evidencia su fuente y fecha: el documento o el episodio utilizado. No invente una autorización que no esté confirmada.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Formule dos requisitos</strong></h4>
+                  <p>Si se valida que toda excepción requiere aprobación de un responsable autorizado, proponga: “Cuando se solicite una tarifa distinta de la pactada, el sistema debe registrar la autorización del responsable habilitado antes de aplicar la excepción”.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Defina la verificación</strong></h4>
+                  <p>Para el primero, pruebe una solicitud autorizada y otra sin autorización. Para el segundo, compare el resultado en fechas dentro y fuera de vigencia. Los picos operativos quedan como insumo para un escenario de capacidad; no se inventa un umbral.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ova-tabs__pie">
+            <span class="ova-tabs__cuenta" aria-live="polite"></span>
+            <div class="ova-tabs__flechas">
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="-1" aria-label="Paso anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="1" aria-label="Paso siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> La selección de técnicas responde al tipo de conocimiento que se necesita revelar y no a una preferencia personal; cada requisito tiene fuente localizable, formulación singular y método de verificación; las discrepancias entre trabajo prescrito y trabajo real quedan explícitas para su validación.</p>
+      <p data-reveal>Este recurso complementa la elicitación y el modelado al presentar cómo descomponer problemas complejos, formular casos de uso ligeros y discutir la validez de las decisiones a partir de las necesidades reales. No sustituye la especificación ni la trazabilidad exigidas en esta unidad.</p>
+
+      <!-- Video (catálogo) · WordPress.tv, enlace del Word (https://wordpress.tv/2015/05/23/anthony-d-paul-lean-requirements-without-skimping-on-the-meat/),
+           incrustado con su reproductor de WordPress (arquitecto, 2026-11-25). «Leyenda:» no se muestra.
+           EDITORIAL · el title del iframe sale del título de la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://video.wordpress.com/embed/4PulUoZF" title="Lean requirements, without skimping on the meat" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> Paul, A. D. (2015, 23 de mayo). <em>Lean requirements, without skimping on the meat</em> [video]. WordPress.tv.
+        </figcaption>
+      </figure>
+
+      <p data-reveal>El valor del recurso está en recordar que una buena especificación comienza por comprender el problema y sus interesados. En esta unidad, ese análisis se formaliza después mediante requisitos identificables, verificables y trazables.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para reflexionar» (dorado) -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--reflexion">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:head-question-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para reflexionar</strong></h4>
+            <p>Al analizar Andes Travel, ¿qué información del problema de negocio debería convertirse primero en requisito verificable y qué evidencia necesitaría para justificar su origen?</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Con los requisitos redactados y revisados aparece la pregunta que articula el siguiente subtema: ¿cómo evitar que ese trabajo se pierda apenas comience el desarrollo? La respuesta está en la trazabilidad, y es mucho más que una tabla de correspondencias.</p>
+
+      <section class="ua-seccion" id="tema1-2" data-reveal>
+        <h2 class="ua-seccion__titulo">1.2 Trazabilidad de requisitos según ISO/IEC/IEEE 29148</h2>
+      </section>
+
+      <p data-reveal>Una especificación bien redactada pierde su valor si nadie puede seguirle el rastro durante el proyecto. En el siguiente video se explica qué es la trazabilidad de requisitos según la norma ISO/IEC/IEEE 29148, qué atributos acompañan a cada requisito y para qué sirve cada tipo de trazabilidad.</p>
+
+      <!-- Video (catálogo) · Vimeo, enlace del Word. «Leyenda:» no se muestra; sin «Video N.», que el Word no trae.
+           EDITORIAL · el title del iframe sale de la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://player.vimeo.com/video/1248909973" title="Trazabilidad de requisitos: tipos, atributos y para qué sirve cada uno" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          Trazabilidad de requisitos: tipos, atributos y para qué sirve cada uno.
+        </figcaption>
+      </figure>
+
+      <p data-reveal>El instrumento clásico es la <strong>matriz de trazabilidad</strong>. Su forma más útil no es la matriz cuadrada de requisitos contra componentes, que se vuelve ilegible con rapidez, sino una tabla de enlaces por requisito. Analice el siguiente extracto del caso, construido sobre tres requisitos de distinta naturaleza: uno originado en una necesidad comercial, otro en una obligación tributaria y otro en una obligación de protección de datos.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 3, seis columnas: en celular se desliza (KIT-012) -->
+      <figure class="ova-apa-tabla ova-apa-tabla--codigos" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 3</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Extracto de matriz de trazabilidad bidireccional del caso Andes Travel Perú S.A.C.</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>ID</strong></th><th><strong>Requisito (resumen)</strong></th><th><strong>Origen / fuente (hacia atrás)</strong></th><th><strong>Atributo de calidad comprometido</strong></th><th><strong>Elemento de diseño (hacia adelante)</strong></th><th><strong>Verificación</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>REQ-TAR-004</td><td>Aplicar la tarifa vigente del contrato de la agencia en la fecha de la reserva</td><td>Necesidad N-03, Gerencia Comercial; acta de taller del 12/03</td><td>Adecuación funcional (corrección funcional)</td><td>Puerto CalculadoraDeTarifa con estrategia por canal de venta</td><td>Pruebas unitarias de tarificación con casos límite de vigencia contractual</td></tr>
+            <tr><td>REQ-FAC-012</td><td>Transmitir la factura en XML UBL 2.1 firmado al OSE dentro del plazo regulado</td><td>SUNAT, portal de Comprobantes de Pago Electrónicos, reglas de envío vigentes</td><td>Fiabilidad (recuperabilidad) y adecuación funcional</td><td>Adaptador de salida ClienteOSE con reintento, cola de pendientes y bitácora de constancias</td><td>Prueba de integración contra ambiente de certificación del OSE y prueba de contingencia con OSE no disponible</td></tr>
+            <tr><td>REQ-PDP-007</td><td>Registrar y notificar incidentes de seguridad que afecten datos personales dentro del plazo legal</td><td>Decreto Supremo N.º 016-2024-JUS, Reglamento de la Ley N.º 29733</td><td>Seguridad (responsabilidad y trazabilidad)</td><td>Servicio de auditoría de accesos y procedimiento de gestión de incidentes</td><td>Inspección del procedimiento y simulacro documentado de notificación</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> El identificador de cada requisito se mantiene estable durante todo el ciclo de vida; los cambios de contenido generan versión, no nuevo identificador. Los enlaces hacia adelante se actualizan cada vez que se modifica el elemento de diseño asociado.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de ISO/IEC/IEEE (2018), SUNAT (s. f.-a) y Perú, Ministerio de Justicia y Derechos Humanos (2024).</p>
+      </figure>
+
+      <p data-reveal>Conviene detenerse en el tercer requisito, porque ilustra un tipo de trazabilidad que los equipos peruanos han tenido que incorporar recientemente. El Reglamento de la Ley N.º 29733, Ley de Protección de Datos Personales, aprobado mediante el Decreto Supremo N.º 016-2024-JUS, fue publicado el 30 de noviembre de 2024 y entró en vigencia el 30 de marzo de 2025, sustituyendo al reglamento anterior de 2013.</p>
+      <p data-reveal>Entre sus disposiciones introduce la figura del Oficial de Datos Personales, obligaciones específicas ante incidentes de seguridad con plazos breves de notificación, el derecho de portabilidad y un alcance que puede comprender a organizaciones extranjeras que dirigen su actividad al mercado peruano. Para un sistema como el de Andes Travel, que trata datos de pasajeros nacionales y extranjeros, esas disposiciones no son un asunto del área legal: son requisitos con consecuencias arquitectónicas directas sobre el registro de auditoría, la segmentación de datos, la política de retención y la capacidad de exportar los datos de un titular en un formato estructurado.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para tener en cuenta» (amarillo), el mismo aspecto que en 1.1 -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Al trazar requisitos de origen normativo, tenga en cuenta una condición que rara vez se explicita: debe registrarse la <strong>versión y la fecha de vigencia</strong> de la norma, no solo su número. Las obligaciones cambian, y un sistema diseñado contra una versión derogada puede ser formalmente conforme a un documento e ilegal en la práctica. Una buena práctica consiste en incorporar en el atributo “fuente” del requisito el identificador de la norma, la fecha de publicación, la fecha de entrada en vigencia y el artículo específico, y en programar una revisión periódica de esos enlaces. En el caso peruano esto resulta especialmente relevante por la producción normativa reciente en materia digital: además del reglamento de protección de datos, el Reglamento de la Ley N.º 31814 sobre uso de la inteligencia artificial, aprobado por el Decreto Supremo N.º 115-2025-PCM y publicado el 9 de septiembre de 2025, incorpora principios de transparencia algorítmica y supervisión humana con un cronograma de implementación gradual por sectores.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>En un equipo que trabaja con métodos ágiles, la trazabilidad vive distribuida en las herramientas de trabajo y su calidad depende de convenciones disciplinadas más que de una herramienta específica.</p>
+
+      <!-- Ruta en zigzag - numerada (catálogo; el Word lo escribe con raya larga): «Paso N» no se muestra; el número lo pone el componente -->
+      <h4 class="ova-rotulo" data-reveal><strong>El patrón de trazabilidad que mejor funciona en equipos pequeños</strong></h4>
+      <ol class="ova-ruta ova-ruta--texto" data-reveal>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">1</span>
+          <div class="ova-ruta__texto"><h4><strong>Requisito en el <em>backlog</em></strong></h4><p>El requisito reside en el <em>backlog</em> con un identificador estable.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">2</span>
+          <div class="ova-ruta__texto"><h4><strong>Tarea de desarrollo</strong></h4><p>La tarea de desarrollo referencia ese identificador.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">3</span>
+          <div class="ova-ruta__texto"><h4><strong>Confirmación en el repositorio</strong></h4><p>El mensaje de confirmación en el repositorio referencia la tarea.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">4</span>
+          <div class="ova-ruta__texto"><h4><strong>Prueba automatizada</strong></h4><p>La prueba automatizada nombra el requisito que verifica.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">5</span>
+          <div class="ova-ruta__texto"><h4><strong>Decisión arquitectónica</strong></h4><p>La decisión que dio forma a la solución se registra en un documento breve y versionado junto al código.</p></div>
+        </li>
+      </ol>
+
+      <p data-reveal>Ese último eslabón conecta la ingeniería de requisitos con la arquitectura, y se desarrollará en el tema 3.</p>
+      <p data-reveal><strong>Sobre las herramientas.</strong> Existen plataformas especializadas de gestión de requisitos y existen soluciones construidas sobre el gestor de incidencias y el repositorio que el equipo ya usa; ambas funcionan. Lo que no funciona es la hoja de cálculo mantenida a mano en proyectos con más de unas decenas de requisitos. El criterio de selección no debería ser la riqueza funcional sino la fricción: si registrar un enlace cuesta más de unos segundos dentro del flujo habitual, el equipo dejará de hacerlo, y una trazabilidad parcial en la que no se sabe qué falta es peor que la ausencia declarada de trazabilidad.</p>
+      <p data-reveal>La verificación de la trazabilidad tampoco es subjetiva. Tres comprobaciones pueden ejecutarse de forma casi mecánica en cada hito.</p>
+
+      <!-- Tarjetas con icono - izquierda (catálogo; el Word lo escribe con raya larga): «Tarjeta N» no se muestra.
+           Iconos de la Nota del Word (flecha a la derecha con marca, flecha a la izquierda con marca, eslabones).
+           EDITORIAL · el icono mdi concreto que traduce cada sugerencia. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres comprobaciones de la trazabilidad en cada hito</strong></h3>
+      <div class="ova-tarjetas" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:arrow-right-circle-outline"></iconify-icon></div>
+            <h4><strong>Cobertura hacia adelante</strong></h4>
+            <p>Todo requisito aprobado debe tener al menos un elemento de diseño y un caso de verificación; los requisitos huérfanos suelen indicar alcance declarado pero no implementado.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:arrow-left-circle-outline"></iconify-icon></div>
+            <h4><strong>Cobertura hacia atrás</strong></h4>
+            <p>Todo componente o prueba significativa debe asociarse a un requisito; lo que no se asocia suele ser funcionalidad no solicitada, una fuente silenciosa de costo.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:link-variant"></iconify-icon></div>
+            <h4><strong>Integridad de los enlaces</strong></h4>
+            <p>No deben existir enlaces hacia requisitos eliminados, versiones superadas o artefactos inexistentes.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Ejercicio resuelto.</strong> Suponga el requisito didáctico REQ-AUD-01: «El sistema debe registrar toda consulta a datos de un socio con usuario, fecha, operación y resultado».</p>
+
+      <!-- Lista de viñetas con cuadro (catálogo): la frase inicial en negrilla del Word se conserva -->
+      <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+        <li><strong>Hacia atrás.</strong> Fuente = obligación de auditoría y protección de datos. Justificación = demostrar quién consultó la información y cuándo.</li>
+        <li><strong>Hacia adelante.</strong> Decisión= centralizar el registro de auditoría. Componente = servicio de auditoría y su adaptador de persistencia. Verificación: prueba de integración que comprueba la creación del registro con los cuatro datos comprometidos.</li>
+      </ul>
+
+      <p data-reveal>La primera mitad explica por qué existe el requisito; la segunda indica dónde se satisface y cómo se demuestra.</p>
+      <p data-reveal>La trazabilidad habilita además la <strong>gestión de cambios de requisitos</strong>. Los requisitos cambian; eso no es una falla del proceso sino una propiedad del mundo. Lo que sí puede fallar es la forma de absorber el cambio. Un procedimiento razonable, aplicable incluso en equipos pequeños, tiene cinco pasos.</p>
+
+      <!-- Listado de pasos vertical (catálogo): «Paso N» no se muestra; el número lo pone el componente -->
+      <h3 class="ova-rotulo" data-reveal><strong>Gestión de un cambio de requisito</strong></h3>
+      <div class="ova-stepper ova-stepper--lista" data-reveal>
+        <div class="ova-step"><div class="ova-step__num"><span>01</span></div><div class="ova-step__card"><h3><strong>Registrar la solicitud</strong></h3><p>Registre la solicitud con su origen y su justificación, sin evaluarla todavía.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>02</span></div><div class="ova-step__card"><h3><strong>Analizar el impacto</strong></h3><p>Recorra los enlaces hacia adelante para identificar qué elementos de diseño, componentes, pruebas y decisiones se ven afectados.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>03</span></div><div class="ova-step__card"><h3><strong>Estimar esfuerzo y riesgo</strong></h3><p>Estime sobre esa base y no sobre la intuición.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>04</span></div><div class="ova-step__card"><h3><strong>Decidir con el responsable</strong></h3><p>Decida con el responsable del producto, dejando constancia del fundamento.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>05</span></div><div class="ova-step__card"><h3><strong>Propagar el cambio</strong></h3><p>Actualice el requisito, su versión, sus enlaces y los artefactos afectados.</p></div></div>
+      </div>
+
+      <p data-reveal>El segundo paso es el único que no puede improvisarse: sin trazabilidad, el análisis de impacto se reduce a preguntar al desarrollador con más antigüedad, que responderá de memoria y con sesgo optimista.</p>
+      <!-- P339 literal, con la etiqueta en línea como las demás (arquitecto, 2026-11-25). En el Word la negrilla va pegada
+           al texto que sigue, sin espacio. -->
+      <p data-reveal><strong>Error frecuente: la matriz espejo.</strong> La matriz espejo: una tabla en la que cada requisito enlaza con un componente que lleva casi el mismo nombre («REQ-Reservas» → «módulo de reservas» → «prueba de reservas»).</p>
+
+      <!-- Lista numerada con icono (catálogo): el número lo pone el componente. Iconos de la Nota del Word
+           (signo de pregunta, alerta, lupa, llave). EDITORIAL · el icono mdi concreto. -->
+      <ol class="ova-numerada ova-numerada--icono" data-reveal>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">01</span><iconify-icon class="ova-numerada__icono" icon="mdi:help-circle-outline"></iconify-icon></div>
+          <p><strong>Por qué ocurre.</strong> Se genera automáticamente a partir de una nomenclatura paralela, sin analizar dependencias reales.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">02</span><iconify-icon class="ova-numerada__icono" icon="mdi:alert-outline"></iconify-icon></div>
+          <p><strong>Consecuencias.</strong> Es grave y silenciosa: la matriz existe, se presenta en auditorías y no sirve para nada, porque un análisis de impacto sobre ella siempre devuelve exactamente un componente.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">03</span><iconify-icon class="ova-numerada__icono" icon="mdi:magnify"></iconify-icon></div>
+          <p><strong>Cómo se detecta.</strong> Elija un requisito transversal, como el de registro de auditoría, y cuente cuántos componentes aparecen enlazados; si aparece uno solo, la matriz es espejo.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">04</span><iconify-icon class="ova-numerada__icono" icon="mdi:key-outline"></iconify-icon></div>
+          <p><strong>Cómo se corrige.</strong> Trace desde el comportamiento y no desde el nombre: pregunte qué elementos deben modificarse si el requisito cambia, y enlace esos elementos.</p>
+        </li>
+      </ol>
+
+      <p data-reveal>A continuación, se propone una práctica para aplicar lo trabajado en este subtema.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo; el Word lo escribe con raya larga) · «Póngase a prueba».
+           EDITORIAL · icono decorativo (el Word no lo pide; el mismo de «Ponte a prueba» en gov-u01-dcc).
+           Solo el párrafo que sigue al título va en el recuadro; el caso va fuera, como en el Word. -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:screwdriver"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Póngase a prueba</strong></h4>
+            <p>Aplique los criterios de requisitos bien formados y de trazabilidad para tomar una decisión de alcance en Andes Travel. Esta práctica es formativa y no forma parte de ninguna actividad calificada.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>El gerente comercial solicita: «necesitamos que el sistema permita vender paquetes con descuento negociado por la agencia, pero sin que el margen baje del límite que fija gerencia». El jefe de <em>counter</em> agrega que hoy esos descuentos se autorizan por teléfono y se registran en una hoja de cálculo. Contabilidad advierte que, cuando el descuento se aplica después de emitido el comprobante, se emite una nota de crédito que a veces no se envía a la SUNAT. Con esa información, identifique:</p>
+
+      <!-- Lista numerada básica (catálogo): el número lo pone el componente -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Cuántos requisitos singulares deben redactarse y cuáles son.</li>
+        <li>Qué atributos de trazabilidad hacia atrás corresponde registrar para cada uno.</li>
+        <li>Qué requisito tiene origen normativo y cuál es su fuente verificable.</li>
+        <li>Qué información falta y a quién se la pediría antes de comprometer alcance.</li>
+      </ol>
+
+      <p data-reveal>Antes de contrastar su respuesta con la Tabla 2, revise que su razonamiento cumple estos criterios mínimos de formulación y trazabilidad:</p>
+
+      <!-- Lista de viñetas con cuadro (catálogo) -->
+      <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+        <li>He separado la solicitud del gerente de los requisitos que realmente deben especificarse.</li>
+        <li>He identificado requisitos singulares, evitando combinar comportamientos distintos en un mismo requisito.</li>
+        <li>Cada requisito que propongo puede verificarse mediante un criterio o método de comprobación.</li>
+        <li>He identificado los atributos de trazabilidad hacia atrás necesarios: origen, fuente, justificación y responsable, según corresponda.</li>
+        <li>He distinguido el requisito con posible origen normativo y he indicado una fuente que pueda verificarse.</li>
+        <li>He identificado qué información falta, quién puede proporcionarla y por qué es necesaria antes de comprometer el alcance.</li>
+      </ul>
+
+      <p data-reveal>Para cada criterio que aún no cumpla, identifique el dato que falta y quién puede validarlo; reformule lo necesario y explique qué cambió. La Tabla 2 sirve para revisar la calidad de la formulación; no fija un número único de requisitos para este caso.</p>
+      <p data-reveal><strong>Ejercicio desarrollado.</strong> Este ejercicio convierte la matriz de trazabilidad en una herramienta de análisis y no solo de documentación. Usted practicará cómo recorrer un requisito hacia su origen y hacia los elementos de diseño y verificación que podrían verse afectados por un cambio.</p>
+
+      <!-- Slider de pasos (catálogo): igual que el de 1.1. Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Construya una trazabilidad bidireccional para analizar un cambio</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada botón numerado para conocer su información.</p>
+      <div class="ova-tabs ova-tabs--pasos" data-reveal>
+        <p class="ova-tabs__situacion"><strong>Situación:</strong> El requisito REQ-FAC-012 establece la transmisión de comprobantes electrónicos al Operador de Servicios Electrónicos dentro del plazo regulado. El proveedor informa que cambiará su interfaz de integración. El equipo necesita estimar qué artefactos podrían verse afectados antes de aprobar el cambio.</p>
+        <div class="ova-tabs__marco">
+          <div class="ova-tabs__nav">
+            <button class="ova-tabs__btn is-active"><span class="ova-tabs__num">1</span><span>Identifique fuente y justificación</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">2</span><span>Localice el atributo comprometido</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">3</span><span>Trace hacia adelante</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">4</span><span>Revise los enlaces afectados</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">5</span><span>Cierre con evidencia</span></button>
+          </div>
+          <div class="ova-tabs__panels">
+            <div class="ova-tabs__panel is-active">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Identifique fuente y justificación</strong></h4>
+                  <p>Mantenga el objetivo de REQ-FAC-012: remitir la factura dentro del plazo aplicable. Su fuente son las reglas de envío de la SUNAT.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Localice el atributo comprometido</strong></h4>
+                  <p>Según la Tabla 3, el requisito compromete la fiabilidad (recuperabilidad) y la adecuación funcional.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Trace hacia adelante</strong></h4>
+                  <p>El cambio del proveedor afecta inicialmente el adaptador ClienteOSE, su mapeo de mensajes y sus pruebas de integración. Revise también la configuración, el tratamiento de errores y el registro de constancias.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Revise los enlaces afectados</strong></h4>
+                  <p>El puerto del núcleo puede conservarse si su contrato de negocio no cambia. Si cambia ese contrato, revise los casos de uso y sus pruebas. No concluya que todo el núcleo cambia únicamente porque cambió el proveedor.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Cierre con evidencia</strong></h4>
+                  <p>Registre la versión nueva de la interfaz y el ADR afectado; cierre el análisis con una lista de artefactos, enlaces actualizados y resultados previstos de pruebas de integración y contingencia.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ova-tabs__pie">
+            <span class="ova-tabs__cuenta" aria-live="polite"></span>
+            <div class="ova-tabs__flechas">
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="-1" aria-label="Paso anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="1" aria-label="Paso siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> La trazabilidad permite responder por qué existe el requisito, dónde se satisface y cómo se verifica; los enlaces hacia adelante y hacia atrás son explícitos; el análisis identifica elementos de diseño y pruebas potencialmente afectados y no se limita a repetir nombres de módulos.</p>
+      <p data-reveal>Cierre este tema con una idea que sostiene todo lo que sigue. La trazabilidad no es burocracia: es el mecanismo que convierte una arquitectura en algo defendible. Cuando en el tema 3 usted deba justificar por qué eligió una estructura y no otra, la cadena «necesidad → requisito → atributo de calidad → decisión → verificación» será exactamente el argumento que presentará.</p>
+      <p data-reveal>Pero antes de poder construir esa cadena necesita dominar el vocabulario del diseño: los patrones y los principios que permiten asignar responsabilidades y gobernar dependencias. De eso trata el tema siguiente.</p>
+
+      <!-- Relacionar (catálogo): va después del párrafo de cierre, en el orden del Word. Llamado: «Instrucción:» del Word.
+           La letra la pone el componente; la segunda columna va en otro orden para que el ejercicio no quede resuelto.
+           Sin «Acierto:» ni «Error:» en el Word: con errores sale la frase del componente; con todo correcto, el conteo. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Características de un requisito bien formado</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en un elemento y después en el que le corresponde. La letra de la izquierda aparecerá en la tarjeta que usted una. Para cambiar una unión, vuelva a hacer clic en uno de los dos elementos.</p>
+      <div class="ova-empar" data-reveal>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="A">Necesario</button>
+          <button class="ova-empar__item" data-ova-match="B">No ambiguo</button>
+          <button class="ova-empar__item" data-ova-match="C">Singular</button>
+          <button class="ova-empar__item" data-ova-match="D">Verificable</button>
+          <button class="ova-empar__item" data-ova-match="E">Correcto</button>
+        </div>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="C">Expresa una sola capacidad o condición.</button>
+          <button class="ova-empar__item" data-ova-match="A">Su eliminación deja una carencia que ningún otro requisito cubre.</button>
+          <button class="ova-empar__item" data-ova-match="E">Representa fielmente la necesidad real del interesado.</button>
+          <button class="ova-empar__item" data-ova-match="B">Admite una sola interpretación razonable para todos los lectores.</button>
+          <button class="ova-empar__item" data-ova-match="D">Existe un método objetivo para determinar su cumplimiento.</button>
+        </div>
+      </div>
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/gov-u01-irp · tema1). No toca el motor ni la piel.
+
+     DISEÑO · Foto decorativa tal como llegó del diseñador (02_img), que ya trae su marco y su sol: sin la mordida con
+     sol, la estrella ni los cuadros de la piel, y sin recortarla a franja (la variante de gov-u01-dcc y gov-u03-dcc,
+     aprobada por el arquitecto el 2026-11-22). */
+  .ova-foto-ancha--tal-cual::before,
+  .ova-foto-ancha--tal-cual::after { content: none; }
+  .ova-foto-ancha--tal-cual img {
+    height: auto; max-height: none;
+    object-fit: contain;
+    border-radius: 0;
+  }
+/* Nota y Fuente de las tablas sin cursiva (pedido del cliente, 2026-11-23; el Word no las trae en cursiva) hasta KIT-022 #9 */
+.ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+  /* Revisión del diagramador (aprobada por el arquitecto, 2026-11-26) · tablas con códigos en la primera columna:
+     cada celda se lee desde arriba y los identificadores («REQ-FAC-012») no se parten. */
+  .ova-apa-tabla--codigos td { vertical-align: top; }
+  .ova-apa-tabla--codigos th, .ova-apa-tabla--codigos td { padding: 14px; }
+  .ova-apa-tabla--codigos td:first-child { white-space: nowrap; }
+/* Lupa de las ilustraciones colgada de la esquina en el celular: dentro del dibujo tapaba el boleto de «No sabe que sabe» (revisión del diagramador, arquitecto 2026-11-27). Candidata a la piel de Andina por REQ. */
+@media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
+</style>

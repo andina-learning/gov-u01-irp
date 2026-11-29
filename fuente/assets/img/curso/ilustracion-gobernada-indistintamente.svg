@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"
+     aria-label="Un banco de pruebas. En el centro, bajo una campana de vidrio, una pieza amarilla de seis lados: la aplicación. A su izquierda, una consola con una sola ranura, unida a la aplicación por un cable. En la ranura hay una tarjeta con una lista de comprobaciones marcadas, la prueba automatizada; al lado esperan otras tres tarjetas del mismo tamaño: una persona, la ventana de un programa y una pila de hojas, el guion por lotes. A la derecha, lejos del banco y sin conectar, dibujados en línea punteada, una base de datos y un dispositivo.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · gov-u01-irp · tema 2 (cuerpo · 2.2, después de P595)
+       Sustituye a «Detalles que cambian» por pedido del arquitecto (2026-11-28).
+       Concepto (DI, P595): «permitir que una aplicación sea gobernada indistintamente por usuarios, programas, pruebas
+       automatizadas o guiones por lotes, y que pueda desarrollarse y probarse aislada de los dispositivos y bases de
+       datos con los que finalmente operará».
+       El hexágono es un objeto de la escena («arquitectura hexagonal»), liso y sin nada dentro: no es el diagrama de
+       la Figura 1 (sin adaptadores de entrada y de salida, sin casos de uso ni dominio, sin flechas de dependencia),
+       ni los seis pasos de 01_inf (regla de oro 8). No nombra ningún puerto (P1) ni Andes Travel (F1).
+       Único amarillo: la aplicación, la misma para quien la gobierne. Sin texto. Guion en insumos/ILUSTRACIONES.md. -->
+  <defs>
+    <linearGradient id="ilu-gobernada-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-gobernada-corte"><rect width="1200" height="400" rx="18"/></clipPath>
+    <filter id="ilu-gobernada-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-gobernada-corte)">
+    <rect width="1200" height="400" fill="url(#ilu-gobernada-fondo)"/>
+    <circle cx="640" cy="190" r="230" fill="#FFFFFF" opacity=".45"/>
+
+    <!-- ══ El banco de pruebas ══ -->
+    <rect x="40" y="316" width="800" height="16" rx="6" fill="#1C4578"/>
+    <rect x="56" y="332" width="768" height="68" fill="#B5E3EF" opacity=".6"/>
+
+    <!-- ══ Las tres tarjetas que esperan: quien puede gobernar la aplicación ══ -->
+    <g filter="url(#ilu-gobernada-sombra)">
+      <g fill="#FFFFFF" stroke="#00417B" stroke-width="3">
+        <rect x="64"  y="200" width="76" height="104" rx="8"/>
+        <rect x="150" y="200" width="76" height="104" rx="8"/>
+        <rect x="236" y="200" width="76" height="104" rx="8"/>
+      </g>
+    </g>
+    <!-- el soporte de las tarjetas -->
+    <rect x="52" y="296" width="272" height="20" rx="6" fill="#00417B"/>
+
+    <!-- un usuario -->
+    <circle cx="102" cy="238" r="12" fill="#FFFFFF" stroke="#00417B" stroke-width="4"/>
+    <path d="M80 284V274Q80 258 102 258Q124 258 124 274V284Z" fill="#00417B"/>
+
+    <!-- un programa: una ventana con código -->
+    <rect x="164" y="222" width="48" height="52" rx="5" fill="#E8EDF5" stroke="#00417B" stroke-width="3"/>
+    <path d="M164 234H212" stroke="#00417B" stroke-width="3"/>
+    <path d="M181 244L174 252L181 260M195 244L202 252L195 260" fill="none" stroke="#00417B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- un guion por lotes: una pila de hojas -->
+    <g fill="#E8EDF5" stroke="#00417B" stroke-width="3" stroke-linejoin="round">
+      <rect x="262" y="220" width="36" height="44" rx="4"/>
+      <rect x="256" y="228" width="36" height="44" rx="4"/>
+      <rect x="250" y="236" width="36" height="44" rx="4"/>
+    </g>
+    <g fill="#00417B" opacity=".6">
+      <rect x="257" y="246" width="22" height="4" rx="2"/>
+      <rect x="257" y="256" width="16" height="4" rx="2"/>
+      <rect x="257" y="266" width="20" height="4" rx="2"/>
+    </g>
+
+    <!-- ══ La consola, con una sola ranura ══ -->
+    <!-- la tarjeta que está en la ranura: una prueba automatizada -->
+    <rect x="362" y="140" width="76" height="104" rx="8" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+    <g fill="none" stroke="#3A93D0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M375 164L380 169L389 159"/>
+      <path d="M375 186L380 191L389 181"/>
+      <path d="M375 208L380 213L389 203"/>
+    </g>
+    <g fill="#00417B" opacity=".6">
+      <rect x="397" y="162" width="28" height="5" rx="2.5"/>
+      <rect x="397" y="184" width="22" height="5" rx="2.5"/>
+      <rect x="397" y="206" width="26" height="5" rx="2.5"/>
+    </g>
+    <rect x="340" y="228" width="120" height="88" rx="10" fill="#00417B"/>
+    <rect x="354" y="228" width="92" height="8" rx="4" fill="#132B41"/>
+    <circle cx="364" cy="290" r="6" fill="#3FC0F0"/>
+    <rect x="380" y="286" width="60" height="8" rx="4" fill="#FFFFFF" opacity=".35"/>
+
+    <!-- el único cable: de la consola a la aplicación -->
+    <path d="M460 292C492 292 496 308 524 308" fill="none" stroke="#132B41" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- ══ La aplicación, aislada bajo la campana ══ -->
+    <rect x="512" y="298" width="256" height="18" rx="6" fill="#00417B"/>
+    <path d="M528 298V172A112 112 0 0 1 752 172V298Z" fill="#FFFFFF" opacity=".55"/>
+    <rect x="606" y="268" width="68" height="30" fill="#1C4578"/>
+    <!-- la aplicación: ÚNICO AMARILLO -->
+    <path d="M722 196L681 267H599L558 196L599 125H681Z" fill="#F0B443" stroke="#F0B443" stroke-width="8" stroke-linejoin="round"/>
+    <!-- la campana de vidrio -->
+    <path d="M528 298V172A112 112 0 0 1 752 172V298" fill="none" stroke="#3A93D0" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="640" cy="50" r="11" fill="#3A93D0"/>
+    <path d="M556 250V176A84 84 0 0 1 580 118" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+
+    <!-- ══ Con lo que finalmente operará: lejos del banco, sin conectar ══ -->
+    <g fill="#FFFFFF" fill-opacity=".5" stroke="#9299A0" stroke-width="3" stroke-dasharray="5 8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- una base de datos -->
+      <path d="M936 176V276A40 13 0 0 0 1016 276V176"/>
+      <ellipse cx="976" cy="176" rx="40" ry="13"/>
+      <path d="M936 226A40 13 0 0 0 1016 226" fill="none"/>
+      <!-- un dispositivo -->
+      <rect x="1060" y="164" width="84" height="126" rx="10"/>
+      <rect x="1074" y="180" width="56" height="38" rx="5" fill="none"/>
+    </g>
+    <g fill="#9299A0" opacity=".7">
+      <circle cx="1082" cy="238" r="4"/><circle cx="1102" cy="238" r="4"/><circle cx="1122" cy="238" r="4"/>
+      <circle cx="1082" cy="256" r="4"/><circle cx="1102" cy="256" r="4"/><circle cx="1122" cy="256" r="4"/>
+      <circle cx="1082" cy="274" r="4"/><circle cx="1102" cy="274" r="4"/><circle cx="1122" cy="274" r="4"/>
+    </g>
+  </g>
+</svg>
